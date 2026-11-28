@@ -78,6 +78,7 @@ public class SignalIndustriesServer implements DedicatedServerModInitializer {
 		Catalyst.GUIS.register(key("gui/switch_cover"), new GuiEntry<>(TileEntityCoverable.class, MenuCover.class));
 		Catalyst.GUIS.register(key("gui/void_cover"), new GuiEntry<>(TileEntityCoverable.class, MenuCover.class));
 		Catalyst.GUIS.register(key("gui/redstone_cover"), new GuiEntry<>(TileEntityCoverable.class, MenuCover.class));
+		Catalyst.GUIS.register(key("gui/conveyor_cover"), new GuiEntry<>(TileEntityCoverable.class, MenuCover.class));
 
 		Catalyst.GUIS.register(key("gui/induction_smelter"), new GuiEntry<>(TileEntityInductionSmelter.class, MenuMachine.class));
 		Catalyst.GUIS.register(key("gui/r_extractor"), new GuiEntry<>(TileEntityReinforcedExtractor.class, MenuReinforcedExtractor.class));

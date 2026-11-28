@@ -123,7 +123,7 @@ item.signalindustries.reinforced.pulsar.name=The Pulsar (Portable)
 item.signalindustries.reinforced.pulsar.desc=A significantly smaller and portable version of the <Pulsar> fitted inside a gauntlet. Still powerful enough to do its job properly.
 
 item.signalindustries.reinforced.signalumSaber.name=Signalite Saber
-item.signalindustries.reinforced.signalumSaber.desc=A heated blade capable of cutting almost anything if powered.
+item.signalindustries.reinforced.signalumSaber.desc=A heated blade capable of cutting almost anything if powered. Right click to activate.
 item.signalindustries.awakened.sunriseDawn.name=Sunrise Dawn
 item.signalindustries.awakened.sunriseDawn.desc=Allows you to summon a destructive beam of light anywhere near the range of any <Satellite>.
 

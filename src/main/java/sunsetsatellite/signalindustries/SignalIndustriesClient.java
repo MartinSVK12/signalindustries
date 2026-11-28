@@ -42,6 +42,7 @@ import sunsetsatellite.signalindustries.entities.MobInfernal;
 import sunsetsatellite.signalindustries.gui.menus.*;
 import sunsetsatellite.signalindustries.gui.screens.*;
 import sunsetsatellite.signalindustries.gui.screens.composed.*;
+import sunsetsatellite.signalindustries.gui.screens.cover.ScreenConveyorCoverConfig;
 import sunsetsatellite.signalindustries.gui.screens.cover.ScreenRedstoneCoverConfig;
 import sunsetsatellite.signalindustries.gui.screens.cover.ScreenSwitchCoverConfig;
 import sunsetsatellite.signalindustries.gui.screens.cover.ScreenVoidCoverConfig;
@@ -141,6 +142,7 @@ public class SignalIndustriesClient implements ClientModInitializer {
 		Catalyst.GUIS.register(key("gui/switch_cover"), new TileDataGuiEntry<>(TileEntityCoverable.class, MenuCover.class, ScreenSwitchCoverConfig::new));
 		Catalyst.GUIS.register(key("gui/void_cover"), new TileDataGuiEntry<>(TileEntityCoverable.class, MenuCover.class, ScreenVoidCoverConfig::new));
 		Catalyst.GUIS.register(key("gui/redstone_cover"), new TileDataGuiEntry<>(TileEntityCoverable.class, MenuCover.class, ScreenRedstoneCoverConfig::new));
+		Catalyst.GUIS.register(key("gui/conveyor_cover"), new TileDataGuiEntry<>(TileEntityCoverable.class, MenuCover.class, ScreenConveyorCoverConfig::new));
 
 		Catalyst.GUIS.register(key("gui/induction_smelter"), new TileGuiEntry<>(TileEntityInductionSmelter.class, MenuMachine.class, ScreenMultiblock::new));
 		Catalyst.GUIS.register(key("gui/r_extractor"), new TileGuiEntry<>(TileEntityReinforcedExtractor.class, MenuReinforcedExtractor.class, ScreenReinforcedExtractor::new));
