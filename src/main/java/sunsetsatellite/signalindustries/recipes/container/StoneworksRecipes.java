@@ -156,5 +156,64 @@ public class StoneworksRecipes implements MachineRecipesBase<RecipeGroup<RecipeE
                         new RecipeProperties(10, 20, 12, Tier.BASIC, false)
                 )
         );
+		group.register(
+			"cobble_netherrack",
+			new RecipeEntryMachine(
+				new RecipeExtendedSymbol[]{
+					new RecipeExtendedSymbol(new FluidStack(Fluids.LAVA, 0)),
+					new RecipeExtendedSymbol(new FluidStack(Fluids.WATER, 0))
+				},
+				new ItemStack(Blocks.COBBLE_NETHERRACK, 1),
+				new RecipeProperties(10, 20, 13, Tier.BASIC, false)
+			)
+		);
+
+		group.register(
+			"netherrack",
+			new RecipeEntryMachine(
+				new RecipeExtendedSymbol[]{
+					new RecipeExtendedSymbol(new FluidStack(Fluids.LAVA, 0)),
+					new RecipeExtendedSymbol(new FluidStack(Fluids.WATER, 0))
+				},
+				new ItemStack(Blocks.NETHERRACK, 1),
+				new RecipeProperties(10, 20, 14, Tier.BASIC, false)
+			)
+		);
+
+		group.register(
+			"gloomstone",
+			new RecipeEntryMachine(
+				new RecipeExtendedSymbol[]{
+					new RecipeExtendedSymbol(new FluidStack(Fluids.ACID, 0)),
+					new RecipeExtendedSymbol(new FluidStack(Fluids.WATER, 0))
+				},
+				new ItemStack(Blocks.GLOOMSTONE, 1),
+				new RecipeProperties(10, 20, 15, Tier.BASIC, false)
+			)
+		);
+
+		group.register(
+			"cobble_gloomstone",
+			new RecipeEntryMachine(
+				new RecipeExtendedSymbol[]{
+					new RecipeExtendedSymbol(new FluidStack(Fluids.LAVA, 0)),
+					new RecipeExtendedSymbol(new FluidStack(Fluids.WATER, 0))
+				},
+				new ItemStack(Blocks.GLOOMSTONE, 1),
+				new RecipeProperties(10, 20, 16, Tier.BASIC, false)
+			)
+		);
+
+		group.register(
+			"brimstone",
+			new RecipeEntryMachine(
+				new RecipeExtendedSymbol[]{
+					new RecipeExtendedSymbol(new FluidStack(Fluids.ACID, 0)),
+					new RecipeExtendedSymbol(new FluidStack(Fluids.WATER, 0))
+				},
+				new ItemStack(Blocks.BRIMSTONE, 1),
+				new RecipeProperties(10, 20, 16, Tier.BASIC, false)
+			)
+		);
     }
 }

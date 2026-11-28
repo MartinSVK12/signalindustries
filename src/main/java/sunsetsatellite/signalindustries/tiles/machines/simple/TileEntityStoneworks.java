@@ -29,6 +29,7 @@ public class TileEntityStoneworks extends TileEntityTieredMachineSimple implemen
         acceptedFluids.get(0).add(SIFluids.ENERGY);
         acceptedFluids.get(1).add(Fluids.WATER);
         acceptedFluids.get(2).add(Fluids.LAVA);
+		acceptedFluids.get(2).add(Fluids.ACID);
         energySlot = 0;
         recipeGroup = SIRecipes.STONEWORKS;
         fluidInputs = new int[]{1, 2};

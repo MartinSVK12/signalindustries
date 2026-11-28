@@ -150,22 +150,7 @@ public class ScreenIO extends ScreenComposedContainer {
 					case ITEM -> tile.cycleItemIOForSide(dir);
 				}
 			}
-			if(EnvironmentHelper.isMultiplayerClient()){
-				Vec3i position = tile.getPosition();
-				Connection connection = Connection.NONE;// = tile.itemConnections.get(dir);
-				int slot = 0;// = tile.activeItemSlots.get(dir);
-				switch (io) {
-					case FLUID -> {
-						connection = tile.fluidConnections.get(dir);
-						slot = tile.activeFluidSlots.get(dir);
-					}
-					case ITEM -> {
-						connection = tile.itemConnections.get(dir);
-						slot = tile.activeItemSlots.get(dir);
-					}
-				}
-				NetworkHandler.sendToServer(new NetworkMessageIOChange(position, connection, dir, io, slot, tile.getClass()));
-			}
+			sendIOChange(dir);
 		}
 	}
 
@@ -207,6 +192,50 @@ public class ScreenIO extends ScreenComposedContainer {
 		GLRenderer.enableState(State.DEPTH_TEST);
 		drawStringShadow(fontRenderer, "LMB on a side to switch I/O.", centerX, centerY-30, 0xFFFFFF);
 		drawStringShadow(fontRenderer, "Shift+LMB on a side to change the active slot.", centerX, centerY-15, 0xFFFFFF);
+		int wheel = Mouse.getDWheel();
+		if(Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT)) {
+			if (wheel > 0) {
+				switch (io) {
+					case FLUID -> tile.cycleActiveFluidSlotForSide(lastHoveredSide, false);
+					case ITEM -> tile.cycleActiveItemSlotForSide(lastHoveredSide, false);
+				}
+				sendIOChange(lastHoveredSide);
+			} else if (wheel < 0) {
+				switch (io) {
+					case FLUID -> tile.cycleActiveFluidSlotForSide(lastHoveredSide, true);
+					case ITEM -> tile.cycleActiveItemSlotForSide(lastHoveredSide, true);
+				}
+				sendIOChange(lastHoveredSide);
+			}
+		} else {
+			if (wheel != 0) {
+				switch (io) {
+					case FLUID -> tile.cycleFluidIOForSide(lastHoveredSide);
+					case ITEM -> tile.cycleItemIOForSide(lastHoveredSide);
+				}
+				sendIOChange(lastHoveredSide);
+			}
+		}
+
+	}
+
+	public void sendIOChange(Direction dir){
+		if(EnvironmentHelper.isMultiplayerClient()){
+			Vec3i position = tile.getPosition();
+			Connection connection = Connection.NONE;
+			int slot = 0;
+			switch (io) {
+				case FLUID -> {
+					connection = tile.fluidConnections.get(dir);
+					slot = tile.activeFluidSlots.get(dir);
+				}
+				case ITEM -> {
+					connection = tile.itemConnections.get(dir);
+					slot = tile.activeItemSlots.get(dir);
+				}
+			}
+			NetworkHandler.sendToServer(new NetworkMessageIOChange(position, connection, dir, io, slot, tile.getClass()));
+		}
 	}
 
 	public void renderBlock(){
