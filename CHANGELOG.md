@@ -1,3 +1,4 @@
-- Fixed an oversight in a crafting recipe.
-- Fixed crash that would happen if a player clicked on a fluid tank with a milk or ice cream bucket.
-- Fixed power suit state not syncing in multiplayer.
+- Added recipes for nether stones to the stoneworks.
+- Scrolling in the I/O screen can now change connection/slot.
+- Improved the conveyor cover.
+- Multiblocks now do not enforce the rotation of coils.
