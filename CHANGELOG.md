@@ -1,4 +1,1 @@
-- Added recipes for nether stones to the stoneworks.
-- Scrolling in the I/O screen can now change connection/slot.
-- Improved the conveyor cover.
-- Multiblocks now do not enforce the rotation of coils.
+- Prevent conveyor covers from crashing the game.

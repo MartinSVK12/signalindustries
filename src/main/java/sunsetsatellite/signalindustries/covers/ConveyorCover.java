@@ -89,10 +89,18 @@ public class ConveyorCover extends CoverBase {
 
 		if (toSlot == -1) {
 			stack.ifPresent(S -> leftovers.set(Optional.ofNullable(to.add(S))));
-			leftovers.get().ifPresent(S -> from.add(fromSlot, S));
+			if(fromSlot == -1){
+				leftovers.get().ifPresent(from::add);
+			} else {
+				leftovers.get().ifPresent(S -> from.add(fromSlot, S));
+			}
 		} else {
 			stack.ifPresent(S -> leftovers.set(Optional.ofNullable(to.add(toSlot, S))));
-			leftovers.get().ifPresent(S -> from.add(fromSlot, S));
+			if(fromSlot == -1){
+				leftovers.get().ifPresent(from::add);
+			} else {
+				leftovers.get().ifPresent(S -> from.add(fromSlot, S));
+			}
 		}
 	}
 
