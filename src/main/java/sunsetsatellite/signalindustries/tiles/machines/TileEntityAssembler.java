@@ -53,10 +53,10 @@ public class TileEntityAssembler extends TileEntityTieredMachineBase implements 
     @Override
     public void applyModifiers() {
         super.applyModifiers();
-        yield = 1;
-        if (speedMultiplier > 1) {
-            speedMultiplier *= 1.25f;
-        }
+        //yield = 1;
+        //if (speedMultiplier > 1) {
+        //    speedMultiplier *= 1.25f;
+        //}
     }
 
     private void work() {
@@ -70,7 +70,7 @@ public class TileEntityAssembler extends TileEntityTieredMachineBase implements 
         if (!canProcess()) {
             progressTicks = 0;
         } else if (canProcess()) {
-            progressMaxTicks = (int) (90 / speedMultiplier);
+            progressMaxTicks = (int) (40 / speedMultiplier);
         }
         if (!worldObj.isClientSide) {
             if (progressTicks == 0 && canProcess()) {
