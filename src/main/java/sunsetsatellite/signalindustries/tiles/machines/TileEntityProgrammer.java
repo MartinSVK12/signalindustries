@@ -81,7 +81,9 @@ public class TileEntityProgrammer extends TileEntityTieredMachineBase {
             ItemStack chip = itemContents[0];
 			if(tier == Tier.REINFORCED){
 				if(itemContents[1] != null && itemContents[1].getItem().equals(SIItems.abilityContainerCasing)){
-					setItem(1, SIItems.chipsToAbilityMap.get(((ItemRomChip) chip.getItem())).getDefaultStack());
+					if(SIItems.chipsToAbilityMap.containsKey(chip.getItem())){
+						setItem(1, SIItems.chipsToAbilityMap.get(((ItemRomChip) chip.getItem())).getDefaultStack());
+					}
 				} else if (SIItems.blankChip.equals(itemContents[1].getItem())) {
 					itemContents[1] = chip.copy();
 				}
@@ -106,7 +108,7 @@ public class TileEntityProgrammer extends TileEntityTieredMachineBase {
         } else {
             if (itemContents[0].getItem() instanceof ItemRomChip) {
 				if(tier == Tier.REINFORCED){
-					if (itemContents[1].getItem().equals(SIItems.abilityContainerCasing) || SIItems.blankChip.equals(itemContents[1].getItem())) {
+					if ((itemContents[1].getItem().equals(SIItems.abilityContainerCasing) && SIItems.chipsToAbilityMap.containsKey(itemContents[0].getItem())) || SIItems.blankChip.equals(itemContents[1].getItem())) {
 						return itemContents[1].getItem().equals(SIItems.abilityContainerCasing) || !itemContents[1].getData().containsKey("ability");
 					}
 				} else {
