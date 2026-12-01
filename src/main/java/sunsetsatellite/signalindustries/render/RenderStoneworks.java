@@ -14,11 +14,14 @@ import net.minecraft.client.render.tileentity.TileEntityRenderer;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.util.helper.LightIndexHelper;
 import sunsetsatellite.catalyst.core.util.vector.Vec3f;
+import sunsetsatellite.signalindustries.SIKeybinds;
+import sunsetsatellite.signalindustries.SignalIndustriesClient;
 import sunsetsatellite.signalindustries.tiles.machines.simple.TileEntityStoneworks;
 
 public class RenderStoneworks extends TileEntityRenderer<TileEntityStoneworks> {
 	@Override
 	public void doRender(TessellatorGeneral tessellator, TileEntityStoneworks tileEntity, double x, double y, double z, float partialTick) {
+		if(!SIKeybinds.renderFluidInsideConduits.value) return;
 		Block<?> block = null;
 		Block<?> block2 = null;
 		if(tileEntity.fluidContents[1] != null){

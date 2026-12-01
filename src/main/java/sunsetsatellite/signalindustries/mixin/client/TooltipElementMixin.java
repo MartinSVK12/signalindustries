@@ -45,12 +45,4 @@ public class TooltipElementMixin {
         }
     }
 
-    @Inject(method = "getTooltipText(Lnet/minecraft/core/item/ItemStack;ZLnet/minecraft/core/player/inventory/slot/Slot;)Ljava/lang/String;", at = @At(value = "INVOKE", target = "Ljava/lang/StringBuilder;append(I)Ljava/lang/StringBuilder;", ordinal = 1, shift = At.Shift.AFTER))
-    public void getTooltipText2(ItemStack itemStack, boolean showDescription, Slot slot, CallbackInfoReturnable<String> cir, @Local StringBuilder text) {
-        boolean debug = GameSettings.SHOW_ITEM_DEBUG_INFO.value;
-        if(debug && slot != null){
-            text.append("\n").append(TextFormatting.LIGHT_GRAY).append("Slot ID: ").append(slot.index);
-        }
-    }
-
 }
