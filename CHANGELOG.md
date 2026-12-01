@@ -1,1 +1,6 @@
-- Prevent conveyor covers from crashing the game.
+- Added the recipe for the extended energy pack.
+- Fixed crash with programmer.
+- Buffed assembler speed.
+- Rom chips no longer get consumed in crafting recipes.
+- Fixed a crash with the reinforced programmer.
+- Stoneworks is now affected by render fluid setting.
