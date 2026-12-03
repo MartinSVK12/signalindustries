@@ -34,7 +34,7 @@ public class ScreenConveyorCoverConfig extends ScreenContainerAbstract {
 
     public ConveyorCover cover;
     public Player player;
-    public TileEntityTieredMachineBase tile;
+    public TileEntityCoverable tile;
 
     public ItemElement guiRenderItem;
     public TooltipElement TooltipElement;
@@ -44,7 +44,7 @@ public class ScreenConveyorCoverConfig extends ScreenContainerAbstract {
         this.xSize = 176;
         this.ySize = 166;
         this.player = playerInv.player;
-        this.tile = (TileEntityTieredMachineBase) tile;
+        this.tile = (TileEntityCoverable) tile;
         this.cover = (ConveyorCover) ((TileEntityCoverable) tile).getCovers().get(Direction.values()[data.getInteger("side")]);
         Minecraft mc = Minecraft.getMinecraft();
         guiRenderItem = new ItemElement(mc);
