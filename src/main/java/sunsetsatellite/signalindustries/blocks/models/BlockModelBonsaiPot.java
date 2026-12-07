@@ -8,6 +8,7 @@ import net.minecraft.client.render.tessellator.TessellatorGeneral;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.block.BlockLogicFlower;
+import net.minecraft.core.block.Blocks;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.item.block.ItemBlock;
 import net.minecraft.core.world.WorldSource;
@@ -30,7 +31,7 @@ public class BlockModelBonsaiPot<T extends BlockLogic> extends BlockModelGeneric
 			if (stack != null && stack.getItem() instanceof ItemBlock) {
 				Block<?> block = ((ItemBlock<?>) stack.getItem()).getBlock();
 				BlockModel<?> model = BlockModelDispatcher.getInstance().getDispatch(block);
-				if(block.getLogic() instanceof BlockLogicFlower || block == SIBlocks.ashenTreeSapling){
+				if(block.getLogic() instanceof BlockLogicFlower || block == SIBlocks.ashenTreeSapling || block == Blocks.CACTUS){
 					model.render(tessellator, worldSource, tilePos);
 				}
 			}

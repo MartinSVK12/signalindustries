@@ -3,6 +3,7 @@ package sunsetsatellite.signalindustries.gui.screens;
 import net.minecraft.client.gui.ButtonElement;
 import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.client.render.texture.Texture;
+import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
@@ -52,7 +53,7 @@ public class ScreenBonsaiPot extends ScreenFluid {
         this.drawTexturedModalRect(x, y, 0, 0, this.xSize, this.ySize);
         ItemStack stack = tile.getItem(0);
         if (stack != null) {
-            if (RecipeBuilder.getItemGroup("minecraft", "saplings").stream().anyMatch(s -> s.isItemEqual(stack))) {
+            if (RecipeBuilder.getItemGroup("minecraft", "saplings").stream().anyMatch(s -> s.isItemEqual(stack)) || stack.itemID == Blocks.CACTUS.id()) {
                 this.drawTexturedModalRect(x + 43, y + 14, 176, 26, 54, 57);
             }
             if (stack.getItem().id == SIBlocks.ashenTreeSapling.id()) {

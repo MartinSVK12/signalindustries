@@ -298,5 +298,18 @@ public class BonsaiPotRecipes implements MachineRecipesBase<RecipeGroup<RecipeEn
 				new RecipeProperties(400, 60, Tier.BASIC, false)
 			)
 		);
+		group.register(
+			"grow_cactus",
+			new RecipeEntryMachineMultiOutput(
+				new RecipeExtendedSymbol[]{
+					new RecipeExtendedSymbol(new ItemStack(Blocks.CACTUS, 1)),
+					new RecipeExtendedSymbol(new FluidStack(Fluids.WATER, 100))
+				},
+				new RecipeOutputStack[]{
+					new RecipeOutputStack(new ItemStack(Blocks.CACTUS, 8)),
+				},
+				new RecipeProperties(400, 60, Tier.BASIC, false)
+			)
+		);
     }
 }
