@@ -3,18 +3,21 @@ package sunsetsatellite.signalindustries.mixin.client;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.PlayerLocal;
+import net.minecraft.core.block.Block;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.enums.HumanArmorShape;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.util.helper.DamageType;
 import net.minecraft.core.world.World;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.signalindustries.SIAchievements;
 import sunsetsatellite.signalindustries.SIConfig;
@@ -147,5 +150,20 @@ public abstract class PlayerLocalMixin extends Player implements IPlayerPowerSui
 	@Override
 	public void warp(int dim) {
 		SignalIndustriesClient.movePlayerToDimension(this, dim);
+	}
+
+	@Override
+	public float getCurrentPlayerStrVsBlock(@NotNull Block<?> block){
+		if(getPowerSuit() != null && getPowerSuit().active){
+			final @Nullable ItemStack currentItem = this.inventory.getCurrentItem();
+			float str;
+			if (currentItem != null) {
+				str = currentItem.getStrVsBlock(block);
+			} else {
+				str = 1.0f;
+			}
+			return str;
+		}
+		return super.getCurrentPlayerStrVsBlock(block);
 	}
 }

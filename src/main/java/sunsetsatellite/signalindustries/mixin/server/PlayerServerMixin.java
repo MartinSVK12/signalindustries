@@ -1,6 +1,7 @@
 package sunsetsatellite.signalindustries.mixin.server;
 
 import com.mojang.nbt.tags.CompoundTag;
+import net.minecraft.core.block.Block;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.enums.HumanArmorShape;
 import net.minecraft.core.item.ItemStack;
@@ -8,6 +9,8 @@ import net.minecraft.core.util.helper.DamageType;
 import net.minecraft.core.world.World;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.entity.player.PlayerServer;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -111,5 +114,20 @@ public abstract class PlayerServerMixin extends Player implements IWarpPlayer, I
 	@Override
 	public void warp(int dim) {
 		mcServer.playerList.sendPlayerToOtherDimension((PlayerServer) (Object) this, dim, null, false);
+	}
+
+	@Override
+	public float getCurrentPlayerStrVsBlock(@NotNull Block<?> block){
+		if(getPowerSuit() != null && getPowerSuit().active){
+			final @Nullable ItemStack currentItem = this.inventory.getCurrentItem();
+			float str;
+			if (currentItem != null) {
+				str = currentItem.getStrVsBlock(block);
+			} else {
+				str = 1.0f;
+			}
+			return str;
+		}
+		return super.getCurrentPlayerStrVsBlock(block);
 	}
 }
