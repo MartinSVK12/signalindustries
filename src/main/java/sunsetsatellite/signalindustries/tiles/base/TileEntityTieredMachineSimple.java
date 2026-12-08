@@ -3,8 +3,14 @@ package sunsetsatellite.signalindustries.tiles.base;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
+import net.minecraft.core.entity.Entity;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.world.ICarriable;
+import net.minecraft.core.world.ICarrySource;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePosc;
+import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.core.util.io.IFluidIO;
 import sunsetsatellite.catalyst.core.util.io.IItemIO;
@@ -19,7 +25,7 @@ import turniplabs.halplibe.helper.EnvironmentHelper;
 
 import java.util.*;
 
-public abstract class TileEntityTieredMachineSimple extends TileEntityTieredMachineBase implements IFluidIO, IItemIO {
+public abstract class TileEntityTieredMachineSimple extends TileEntityTieredMachineBase implements IFluidIO, IItemIO, ICarrySource {
 
     public RecipeGroupSI<?> recipeGroup;
     public RecipeEntrySI<?, ?, RecipeProperties> currentRecipe;
@@ -418,5 +424,10 @@ public abstract class TileEntityTieredMachineSimple extends TileEntityTieredMach
 	@Override
 	public void sort() {
 
+	}
+
+	@Override
+	public @NotNull ICarriable pickup(@NotNull World world, @NotNull Entity entity, @NotNull TilePosc tilePosc) {
+		return super.pickup(world, entity, tilePosc);
 	}
 }

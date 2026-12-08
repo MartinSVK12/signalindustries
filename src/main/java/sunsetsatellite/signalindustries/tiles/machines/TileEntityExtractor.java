@@ -1,7 +1,13 @@
 package sunsetsatellite.signalindustries.tiles.machines;
 
 import net.minecraft.core.crafting.LookupFuelFurnace;
+import net.minecraft.core.entity.Entity;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.world.ICarriable;
+import net.minecraft.core.world.ICarrySource;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePosc;
+import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.fluids.util.FluidStack;
 import sunsetsatellite.signalindustries.SIFluids;
@@ -9,7 +15,7 @@ import sunsetsatellite.signalindustries.SIRecipes;
 import sunsetsatellite.signalindustries.interfaces.IBoostable;
 import sunsetsatellite.signalindustries.tiles.base.TileEntityTieredMachineBase;
 
-public class TileEntityExtractor extends TileEntityTieredMachineBase implements IBoostable {
+public class TileEntityExtractor extends TileEntityTieredMachineBase implements IBoostable, ICarrySource {
 
     public TileEntityExtractor() {
         itemContents = new ItemStack[2];
@@ -122,4 +128,9 @@ public class TileEntityExtractor extends TileEntityTieredMachineBase implements 
     public @NonNull String getNameTranslationKey() {
         return "container.signalindustries.extractor";
     }
+
+	@Override
+	public @NotNull ICarriable pickup(@NotNull World world, @NotNull Entity entity, @NotNull TilePosc tilePosc) {
+		return super.pickup(world, entity, tilePosc);
+	}
 }

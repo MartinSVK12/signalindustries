@@ -4,8 +4,15 @@ package sunsetsatellite.signalindustries.tiles.machines;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntity;
+import net.minecraft.core.entity.Entity;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.item.Items;
+import net.minecraft.core.world.ICarriable;
+import net.minecraft.core.world.ICarrySource;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePosc;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.core.util.Direction;
 import sunsetsatellite.catalyst.core.util.TickTimer;
@@ -25,7 +32,7 @@ import sunsetsatellite.signalindustries.util.Tier;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class TileEntityBooster extends TileEntityTieredContainer implements IHasIOPreview, IBooster {
+public class TileEntityBooster extends TileEntityTieredContainer implements IHasIOPreview, IBooster, ICarrySource {
 
     public int fuelBurnTicks = 0;
     public int fuelMaxBurnTicks = 0;
@@ -262,5 +269,10 @@ public class TileEntityBooster extends TileEntityTieredContainer implements IHas
 	@Override
 	public void sort() {
 
+	}
+
+	@Override
+	public @NotNull ICarriable pickup(@NotNull World world, @NotNull Entity entity, @NotNull TilePosc tilePosc) {
+		return super.pickup(world, entity, tilePosc);
 	}
 }

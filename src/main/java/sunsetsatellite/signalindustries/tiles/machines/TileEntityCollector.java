@@ -1,7 +1,14 @@
 package sunsetsatellite.signalindustries.tiles.machines;
 
 import net.minecraft.core.block.Blocks;
+import net.minecraft.core.entity.Entity;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.world.ICarriable;
+import net.minecraft.core.world.ICarrySource;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePosc;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.catalyst.fluids.util.FluidStack;
@@ -21,7 +28,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 
-public class TileEntityCollector extends TileEntityTieredMachineBase implements IBoostable {
+public class TileEntityCollector extends TileEntityTieredMachineBase implements IBoostable, ICarrySource {
 
     public RecipeGroupSI<?> recipeGroup;
     public RecipeEntrySI<?, ?, RecipeProperties> currentRecipe;
@@ -181,4 +188,9 @@ public class TileEntityCollector extends TileEntityTieredMachineBase implements 
     public @NonNull String getNameTranslationKey() {
         return "container.signalindustries.collector";
     }
+
+	@Override
+	public @NotNull ICarriable pickup(@NotNull World world, @NotNull Entity entity, @NotNull TilePosc tilePosc) {
+		return super.pickup(world, entity, tilePosc);
+	}
 }
