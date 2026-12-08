@@ -187,6 +187,10 @@ public class SignalumPowerSuitClient extends SignalumPowerSuit implements IHasOv
 				}
 			}
 		}
+
+		if(player.getCurrentEquippedItem() != null && player.getCurrentEquippedItem().getItem() instanceof IHasOverlay overlayItem) {
+			overlayItem.renderOverlay(player.getCurrentEquippedItem(), this, guiIngame, player, height, width, mouseX, mouseY, gui, fontRenderer, itemRenderer);
+		}
 	}
 
 	@Override

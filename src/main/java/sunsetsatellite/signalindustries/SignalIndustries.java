@@ -68,6 +68,7 @@ public class SignalIndustries implements ModInitializer {
 	public static final ToolMaterial toolMaterialBasic = new ToolMaterial().setDurability(9999).setMiningLevel(3).setEfficiency(25, 50);
 	public static final ToolMaterial toolMaterialReinforced = new ToolMaterial().setDurability(9999).setMiningLevel(config.getInt("Other.dilithiumMiningLevel")).setEfficiency(45, 80);
 	public static final ToolMaterial toolMaterialAwakened = new ToolMaterial().setDurability(9999).setMiningLevel(config.getInt("Other.awakenedMiningLevel")).setEfficiency(60, 100);
+	public static final ToolMaterial toolMaterialPureEnergy = new ToolMaterial().setDurability(63).setMiningLevel(3).setDamage(2).setEfficiency(25, 50);
 
 	public static final Tag<Block<?>> SIGNALUM_CONDUITS_CONNECT = Tag.of("signalum_conduits_connect");
 	public static final Tag<Block<?>> FLUID_CONDUITS_CONNECT = Tag.of("fluid_conduits_connect");

@@ -100,5 +100,6 @@ public class SignalIndustriesServer implements DedicatedServerModInitializer {
 		Catalyst.GUIS.register(key("gui/pulsar"), new GuiEntry<>(InventoryPulsar.class, MenuPulsar.class));
 		Catalyst.GUIS.register(key("gui/blueprint"), new GuiEntry<>(InventoryBlueprint.class, MenuBlueprint.class));
 		Catalyst.GUIS.register(key("gui/drill"), new GuiEntry<>(InventoryDrill.class, MenuDrill.class));
+		Catalyst.GUIS.register(key("gui/energy_materializer"), new GuiEntry<>(InventoryEnergyMaterializer.class, MenuEnergyMaterializerAttachment.class));
 	}
 }

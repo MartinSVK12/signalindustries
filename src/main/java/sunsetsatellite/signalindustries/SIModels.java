@@ -18,6 +18,7 @@ import net.minecraft.core.util.helper.Side;
 import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.catalyst.multiblocks.RenderMultiblock;
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicItemConduit;
+import sunsetsatellite.signalindustries.blocks.logic.BlockLogicSolidifiedEnergy;
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicStorageContainer;
 import sunsetsatellite.signalindustries.blocks.logic.base.BlockLogicConduitBase;
 import sunsetsatellite.signalindustries.blocks.logic.base.BlockLogicMachineBase;
@@ -56,6 +57,8 @@ public class SIModels {
 				.setAllTextures(blockTextures.get(dilithiumCrystalBlock).defaultTextures.get(Side.TOP))
 				.onRenderLayer(1)
 		);
+
+		dispatcher.addDispatch(solidifiedEnergy, new BlockModelSolidifiedEnergy<>(solidifiedEnergy));
 
 		dispatcher.addDispatch(awakenedSocketCasing, new BlockModelConnectedTextureExtra(awakenedSocketCasing, "signalindustries:block/awakened_socket_casing", "signalindustries:block/awakened_socket_casing_active", "signalindustries:block/awakened_socket_overlay", Catalyst.listOf(awakenedCasing)));
 		dispatcher.addDispatch(awakenedCasing, new BlockModelConnectedTexture(awakenedCasing, "signalindustries:block/awakened_casing", Catalyst.listOf(awakenedSocketCasing)));
@@ -148,6 +151,12 @@ public class SIModels {
 		dispatcher.addDispatch(pulsar, new ItemModelPulsar(pulsar));
 		dispatcher.addDispatch(meteorTracker, new ItemModelMeteorTracker(fuelCell, Tier.BASIC));
 		dispatcher.addDispatch(reinforcedMeteorTracker, new ItemModelMeteorTracker(fuelCell, Tier.REINFORCED));
+
+		dispatcher.addDispatch(pureEnergyAxe, new ItemModelTool(pureEnergyAxe,  SignalIndustries.id("item/"+itemTextures.get(pureEnergyAxe))));
+		dispatcher.addDispatch(pureEnergyHoe, new ItemModelTool(pureEnergyHoe,  SignalIndustries.id("item/"+itemTextures.get(pureEnergyHoe))));
+		dispatcher.addDispatch(pureEnergyPickaxe, new ItemModelTool(pureEnergyPickaxe,  SignalIndustries.id("item/"+itemTextures.get(pureEnergyPickaxe))));
+		dispatcher.addDispatch(pureEnergySword, new ItemModelTool(pureEnergySword,  SignalIndustries.id("item/"+itemTextures.get(pureEnergySword))));
+		dispatcher.addDispatch(pureEnergyShovel, new ItemModelTool(pureEnergyShovel,  SignalIndustries.id("item/"+itemTextures.get(pureEnergyShovel))));
 	}
 
 

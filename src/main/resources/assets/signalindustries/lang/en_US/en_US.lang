@@ -14,6 +14,8 @@ tile.signalindustries.burntSignalum.flowing.name=Burnt Signaling Energy
 tile.signalindustries.burntSignalum.flowing.desc=Energy that has failed to overcome its limits. But there's still beauty in the ashes, can you find it?
 tile.signalindustries.worldResin.flowing.name=World Resin
 tile.signalindustries.worldResin.flowing.desc=The primordial nectar of existence shaping the worlds you know, crystallizes into <Dimensional Shards> under the right circumstances.
+tile.signalindustries.solidifiedEnergy.name=Solidified Energy
+tile.signalindustries.solidifiedEnergy.desc=A temporary block made purely out of <Signaling Energy>, will naturally dissolve over time into nothing.
 item.signalindustries.signalumCrystal.name=Signalite Crystal
 item.signalindustries.signalumCrystal.desc=A pure crystal with <Signaling Energy> infused in it. Shines with a bright red glow.
 item.signalindustries.signalumCrystal.battery.name=Signalite Crystal (Battery)
@@ -306,7 +308,7 @@ item.signalindustries.reinforced.attachment.breathingApparatus.desc=Allows breat
 item.signalindustries.reinforced.attachment.portableExtractor.name=Portable Extractor
 item.signalindustries.reinforced.attachment.portableExtractor.desc=Can extract the energy out of <Signalite Crystals> on the go.
 item.signalindustries.reinforced.attachment.energyMaterializer.name=Energy Materializer
-item.signalindustries.reinforced.attachment.energyMaterializer.desc=By altering the temperature of released <Signalite Energy> this gadget can place temporary blocks.
+item.signalindustries.reinforced.attachment.energyMaterializer.desc=By altering the temperature of released <Signaling Energy> this gadget can place temporary blocks or make temporary tools.
 item.signalindustries.reinforced.attachment.movementBoosters.name=Movement Boosters
 item.signalindustries.reinforced.attachment.movementBoosters.desc=Tiny <Dilithium> engines to make you run even faster. Must be on both legs to function properly.
 item.signalindustries.awakened.attachment.auxiliaryEnergyInjector.name=Auxiliary Energy Injector
@@ -315,6 +317,19 @@ item.signalindustries.reinforced.attachment.nightVisionLens.name=Night Vision Le
 item.signalindustries.reinforced.attachment.nightVisionLens.desc=Allows you to see in the dark.
 item.signalindustries.prototype.magnet.name=Magnet
 item.signalindustries.prototype.magnet.desc=Picks up items for you in an 8 block radius.
+
+item.signalindustries.tool.pickaxe.pureEnergy.name=Pure Energy Pickaxe
+item.signalindustries.tool.pickaxe.pureEnergy.desc=A temporary pickaxe made purely out of <Signaling Energy>.
+item.signalindustries.tool.axe.pureEnergy.name=Pure Energy Axe
+item.signalindustries.tool.axe.pureEnergy.desc=A temporary axe made purely out of <Signaling Energy>.
+item.signalindustries.tool.shovel.pureEnergy.name=Pure Energy Shovel
+item.signalindustries.tool.shovel.pureEnergy.desc=A temporary shovel made purely out of <Signaling Energy>.
+item.signalindustries.tool.hoe.pureEnergy.name=Pure Energy Hoe
+item.signalindustries.tool.hoe.pureEnergy.desc=A temporary hoe made purely out of <Signaling Energy>.
+item.signalindustries.tool.shears.pureEnergy.name=Pure Energy Shears
+item.signalindustries.tool.shears.pureEnergy.desc=Temporary shears made purely out of <Signaling Energy>.
+item.signalindustries.tool.sword.pureEnergy.name=Pure Energy Sword
+item.signalindustries.tool.sword.pureEnergy.desc=A temporary sword made purely out of <Signaling Energy>.
 
 item.signalindustries.reinforced.attachment.colorizer.white.name=Power Suit Colorizer (White)
 item.signalindustries.reinforced.attachment.colorizer.white.desc=Colorizers change the appearance of your <Signalum Power Suit>!
@@ -599,6 +614,7 @@ tile.signalindustries.awakened.booster.name=Awakened Dilithium Overbooster
 tile.signalindustries.awakened.booster.desc=Speeds up an adjacent machine that it points to significantly.
 tile.signalindustries.awakened.accelerator.name=Awakened Tachyon Accelerator Controller
 tile.signalindustries.awakened.accelerator.desc=Creates a field of accelerated time around itself, massively boosting every machine in it.
+
 tile.signalindustries.dilithiumRail.name=Dilithium Rail
 tile.signalindustries.dilithiumRail.desc=A faster rail, Hyperspeed!
 
@@ -699,6 +715,9 @@ tile.signalindustries.reinforced.externalIO.desc=Allows item/fluid I/O configura
 tile.signalindustries.basic.dock.name=Dock
 tile.signalindustries.basic.dock.desc=Opens up the inventory of the item inside to surrounding blocks.
 
+tile.signalindustries.reinforced.projector.name=Holographic Projector
+tile.signalindustries.reinforced.projector.desc=Displays messages in the air above itself.
+
 tile.signalindustries.basic.programmer.name=EEPROM Programmer
 tile.signalindustries.basic.programmer.desc=Device for programming and configuring <Triggers>.
 tile.signalindustries.reinforced.programmer.name=NAND Flash Reprogrammer
@@ -707,10 +726,12 @@ tile.signalindustries.reinforced.programmer.desc=Device for programming and conf
 tile.signalindustries.basic.dynamo.name=Basic Signalite Dynamo
 tile.signalindustries.basic.dynamo.desc=Generates universal energy units using <S. Energy>.
 tile.signalindustries.reinforced.dynamo.name=Reinforced Signalite Dynamo
-tile.signalindustries.reinforced.dyname.desc=Generates more energy that it's basic counterpart.
+tile.signalindustries.reinforced.dynamo.desc=Generates more energy that it's basic counterpart.
 
-tile.signaindustries.reinforced.satellite.name=Reinforced Satellite
-tile.signaindustries.reinforced.satellite.desc=Satellite, shine on me tonight~ Release it into the skies to watch the world from above.
+tile.signalindustries.reinforced.satellite.name=Reinforced Satellite
+tile.signalindustries.reinforced.satellite.desc=A multipurpose satellite that can be released it into the skies. Some machines only work in the range of a activated satellite.
+tile.signalindustries.reinforced.orbitalTransceiver.name=Reinforced Orbital Transceiver
+tile.signalindustries.reinforced.orbitalTransceiver.desc=Sends and receives items and fluids (including <Signaling Energy>) wirelessly in range of any <Satellite>.
 
 tile.signalindustries.reinforced.chunkLoader.name=Spacetime Maintainer
 tile.signalindustries.reinforced.chunkLoader.desc=The functionality of this block has been temporarily disabled.
@@ -926,8 +947,8 @@ achievement.signalindustries.anchor=Anchored
 achievement.signalindustries.anchor.desc=Build the Dimensional Anchor multiblock to help you encode warp orbs.
 achievement.signalindustries.reactor=Burning Out
 achievement.signalindustries.reactor.desc=Sacrifice large amounts of Signaling Energy in the Signalite Reactor trying to find something greater.
-achievement.signalindustries.satellite=Star Set
-achievement.signalindustries.satellite.desc=Construct a Satellite. <todo>
+achievement.signalindustries.satellite=Shine On Me Tonight
+achievement.signalindustries.satellite.desc=Construct and activate a Satellite.
 
 achievement.signalindustries.teleport.success=Tearing Spacetime
 achievement.signalindustries.teleport.success.desc=Successfully teleport somewhere by breaking a Warp Orb.
@@ -1402,6 +1423,7 @@ container.signalindustries.gigaTrommel.name=Giga Trommel
 container.signalindustries.creationAltar.name=Altar of Creation
 container.signalindustries.propertyInscriber.name=Property Inscriber
 container.signalindustries.drill.name=Signalite Drill
+container.signalindustries.energyMaterializer.name=Energy Materializer
 
 entity.signalindustries.volatileCrystal=Volatile Crystal
 entity.signalindustries.fallingMeteor=Falling Meteor

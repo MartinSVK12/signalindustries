@@ -76,7 +76,14 @@ public class ItemSignalumDrill extends ItemToolPickaxe implements ITiered, IItem
 
 	@Override
 	public void renderOverlay(ItemStack stack, IPowerSuit signalumPowerSuit, HudIngame guiIngame, Player player, int height, int width, int mouseX, int mouseY, Gui gui, FontRenderer fontRenderer, EntityRendererItem itemRenderer) {
-
+		/*ContainerInventory inv = player.inventory;
+		ItemStack drill = inv.getCurrentItem();
+		int i = height - 64;
+		int j = width - 100;
+		gui.drawStringShadow(fontRenderer,"Signalite Drill", j, i += 16, 0xFFFF0000);
+		gui.drawStringShadow(fontRenderer,"Energy: ", j, i += 16, 0xFFFFFFFF);
+		gui.drawStringShadow(fontRenderer,String.valueOf(drill.getData().getInteger("energy")), j + fontRenderer.stringWidth("Energy: "), i, 0xFFFF8080);
+		gui.drawStringShadow(fontRenderer,getModeString(drill), j, i += 10, 0xFFFFFFFF);*/
 	}
 
 	public enum DrillMode {

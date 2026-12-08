@@ -57,6 +57,7 @@ public class SIBlocks extends DataInitializer {
 
 	public static Block<? extends BlockLogic> dilithiumCrystalBlock;
 	public static Block<? extends BlockLogic> dimensionalCrystalBlock;
+	public static Block<? extends BlockLogic> solidifiedEnergy;
 
 	public static Block<? extends BlockLogic> prototypeMachineCore;
 	public static Block<? extends BlockLogic> basicMachineCore;
@@ -330,6 +331,15 @@ public class SIBlocks extends DataInitializer {
 			(block) -> new BlockLogicFluidFlowing(block, Materials.WATER, new FluidWater(), worldResinStill),
 			new MachineTextures().withDefaultTexture("world_resin_transparent"))
 			.withTags(BlockTags.NOT_IN_CREATIVE_MENU);
+
+		solidifiedEnergy = customBlock(new BlockBuilder(MOD_ID).setLuminance(10).setBlockSound(BlockSounds.GLASS).setResistance(1000),
+			"solidifiedEnergy",
+			"solidified_energy",
+			"solidifiedEnergy",
+			0,
+			(block) -> new BlockLogicSolidifiedEnergy(block),
+			new MachineTextures().withDefaultTexture("signalum_energy_transparent"));
+			//.withTags(BlockTags.NOT_IN_CREATIVE_MENU);
 
 		signalumOre = customBlock(new BlockBuilder(MOD_ID)
 				.setLuminance(3)

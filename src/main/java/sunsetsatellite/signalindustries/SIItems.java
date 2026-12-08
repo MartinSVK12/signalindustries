@@ -4,6 +4,7 @@ import net.minecraft.core.enums.HumanArmorShape;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemFood;
 import net.minecraft.core.item.Items;
+import net.minecraft.core.item.tool.*;
 import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.catalyst.core.util.DataInitializer;
 import sunsetsatellite.signalindustries.abilities.powersuit.ScanSuitAbility;
@@ -17,6 +18,7 @@ import sunsetsatellite.signalindustries.items.attachments.*;
 import sunsetsatellite.signalindustries.items.base.ItemArmorTiered;
 import sunsetsatellite.signalindustries.items.covers.ItemCover;
 import sunsetsatellite.signalindustries.items.tools.*;
+import sunsetsatellite.signalindustries.items.tools.pureenergy.*;
 import sunsetsatellite.signalindustries.util.AttachmentPoint;
 import sunsetsatellite.signalindustries.util.Tier;
 import turniplabs.halplibe.helper.ItemBuilder;
@@ -148,6 +150,14 @@ public class SIItems extends DataInitializer {
 	public static ItemSmartWatch smartWatch;
 	public static ItemAttachment abilityModule;
 	public static ItemAttachment awakenedAbilityModule;
+	public static ItemAttachment energyMaterializer;
+
+	public static ItemPureEnergySword pureEnergySword;
+	public static ItemPureEnergyPickaxe pureEnergyPickaxe;
+	public static ItemPureEnergyAxe pureEnergyAxe;
+	public static ItemPureEnergyShovel pureEnergyShovel;
+	public static ItemPureEnergyHoe pureEnergyHoe;
+	public static ItemPureEnergyShears pureEnergyShears;
 
 	public static Item romChipProjectile;
 	public static Item romChipJump;
@@ -394,6 +404,14 @@ public class SIItems extends DataInitializer {
 		movementBoosters = (ItemAttachment) customItem(() -> new ItemMovementBoostersAttachment("reinforced.attachment.movementBoosters", key("item/movement_boosters"), item("movementBoosters"), Catalyst.listOf(AttachmentPoint.BOOT_BACK), Tier.REINFORCED), "movement_boosters").setMaxStackSize(2);
 		basicBackpack = (ItemAttachment) customItem(() -> new ItemBackpackAttachment("basic.attachment.backpack", key("item/basic_backpack"), item("basicBackpack"), Catalyst.listOf(AttachmentPoint.CORE_BACK), Tier.BASIC), "basic_backpack").setMaxStackSize(1);
 		reinforcedBackpack = (ItemAttachment) customItem(() -> new ItemBackpackAttachment("reinforced.attachment.backpack", key("item/reinforced_backpack"), item("reinforcedBackpack"), Catalyst.listOf(AttachmentPoint.CORE_BACK), Tier.REINFORCED), "reinforced_backpack").setMaxStackSize(1);
+		energyMaterializer = (ItemAttachment) customItem(() -> new ItemEnergyMaterializerAttachment("reinforced.attachment.energyMaterializer", key("item/energy_materializer"), item("energyMaterializer"), Catalyst.listOf(AttachmentPoint.ARM_FRONT, AttachmentPoint.ARM_BACK, AttachmentPoint.ARM_SIDE), Tier.REINFORCED), "energy_materializer").setMaxStackSize(1);
+
+		pureEnergyShovel = (ItemPureEnergyShovel) customItem(() -> new ItemPureEnergyShovel("tool.shovel.pureEnergy", key("item/pure_energy_shovel"), item("pureEnergyShovel")), "pure_energy_shovel").setMaxStackSize(1);
+		pureEnergyHoe = (ItemPureEnergyHoe) customItem(() -> new ItemPureEnergyHoe("tool.hoe.pureEnergy", key("item/pure_energy_hoe"), item("pureEnergyHoe")), "pure_energy_hoe").setMaxStackSize(1);
+		pureEnergyShears = (ItemPureEnergyShears) customItem(() -> new ItemPureEnergyShears("tool.shears.pureEnergy", key("item/pure_energy_shears"), item("pureEnergyShears")), "pure_energy_shears").setMaxStackSize(1);
+		pureEnergyPickaxe = (ItemPureEnergyPickaxe) customItem(() -> new ItemPureEnergyPickaxe("tool.pickaxe.pureEnergy", key("item/pure_energy_pickaxe"), item("pureEnergyPickaxe")), "pure_energy_pickaxe").setMaxStackSize(1);
+		pureEnergyAxe = (ItemPureEnergyAxe) customItem(() -> new ItemPureEnergyAxe("tool.axe.pureEnergy", key("item/pure_energy_axe"), item("pureEnergyAxe")), "pure_energy_axe").setMaxStackSize(1);
+		pureEnergySword = (ItemPureEnergySword) customItem(() -> new ItemPureEnergySword("tool.sword.pureEnergy", key("item/pure_energy_sword"), item("pureEnergySword")), "pure_energy_sword").setMaxStackSize(1);
 
 		abilityModule = (ItemAttachment) customItem(() -> new ItemAbilityModule("abilityModule", key("item/ability_module"), item("abilityModule"), Catalyst.listOf(AttachmentPoint.CORE_MODULE), Tier.REINFORCED), "ability_module").setMaxStackSize(1);
 		awakenedAbilityModule = (ItemAttachment) customItem(() -> new ItemAbilityModule("awakenedAbilityModule", key("item/awakened_ability_module"), item("awakenedAbilityModule"), Catalyst.listOf(AttachmentPoint.CORE_MODULE), Tier.AWAKENED), "awakened_ability_module").setMaxStackSize(1);
@@ -480,6 +498,17 @@ public class SIItems extends DataInitializer {
 		}
 
 		//LOGGER.info("Item progress: {}/{} ({}% complete)",itemAmount-unknownAmount,itemAmount,((float)(itemAmount-unknownAmount)/itemAmount)*100);
+
+		if(ItemEnergyMaterializerAttachment.CONSTRUCTIBLE_ITEMS == null){
+			ItemEnergyMaterializerAttachment.CONSTRUCTIBLE_ITEMS = Map.of(
+				ItemToolPickaxe.class, SIItems.pureEnergyPickaxe,
+				ItemToolAxe.class, SIItems.pureEnergyAxe,
+				ItemToolShovel.class, SIItems.pureEnergyShovel,
+				ItemToolHoe.class, SIItems.pureEnergyHoe,
+				ItemToolSword.class, SIItems.pureEnergySword,
+				ItemToolShears.class, SIItems.pureEnergyShears
+			);
+		}
 
 		setInitialized(true);
 	}
