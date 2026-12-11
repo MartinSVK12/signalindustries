@@ -10,7 +10,10 @@ import sunsetsatellite.catalyst.core.util.DataInitializer;
 import sunsetsatellite.signalindustries.blocks.logic.*;
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicConduit;
 import sunsetsatellite.signalindustries.blocks.logic.base.*;
+import sunsetsatellite.signalindustries.items.blocks.ItemBlockHolographicProjector;
+import sunsetsatellite.signalindustries.items.blocks.ItemBlockOrbitalTransceiver;
 import sunsetsatellite.signalindustries.items.blocks.ItemBlockSIFluidTank;
+import sunsetsatellite.signalindustries.items.blocks.ItemBlockSatellite;
 import sunsetsatellite.signalindustries.tiles.*;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityCatalystConduit;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityConduit;
@@ -54,6 +57,10 @@ public class SIBlocks extends DataInitializer {
 	public static Block<? extends BlockLogic> emptyCrystalBlock;
 	public static Block<? extends BlockLogic> rawCrystalBlock;
 	public static Block<? extends BlockLogic> awakenedSignalumCrystalBlock;
+	public static Block<? extends BlockLogic> saturatedAlloyBlock;
+	public static Block<? extends BlockLogic> reinforcedCrystalAlloyBlock;
+	public static Block<? extends BlockLogic> voidAlloyBlock;
+	public static Block<? extends BlockLogic> awakenedAlloyBlock;
 
 	public static Block<? extends BlockLogic> dilithiumCrystalBlock;
 	public static Block<? extends BlockLogic> dimensionalCrystalBlock;
@@ -161,7 +168,6 @@ public class SIBlocks extends DataInitializer {
 
 	public static Block<? extends BlockLogic> dimensionalAnchor;
 
-
 	public static Block<? extends BlockLogic> dilithiumStabilizer;
 
 	public static Block<? extends BlockLogic> redstoneBooster;
@@ -226,6 +232,11 @@ public class SIBlocks extends DataInitializer {
 
 	public static Block<? extends BlockLogic> basicBonsai;
 	public static Block<? extends BlockLogic> reinforcedBonsai;
+
+	public static Block<? extends BlockLogic> reinforcedSatellite;
+	public static Block<? extends BlockLogic> reinforcedOrbitalTransceiver;
+
+	public static Block<? extends BlockLogic> holographicProjector;
 
 	public static Block<? extends BlockLogic> basicGreenhouse;
 
@@ -412,33 +423,77 @@ public class SIBlocks extends DataInitializer {
 				.setResistance(1000)
 				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
 			"emptyCrystalBlock",
-			"empty_crystal_block",
+			"crystal_alloy_block",
 			"emptyCrystalBlock",
 			3,
 			Materials.METAL,
-			new MachineTextures().withDefaultTexture("empty_crystal_block")
+			new MachineTextures().withDefaultTexture("crystal_alloy_block")
 		);
 
 		rawCrystalBlock = simpleBlock(
 			new BlockBuilder(MOD_ID)
-				.setLuminance(15)
+				.setLuminance(1)
 				.setBlockSound(BlockSounds.GLASS)
 				.setHardness(24)
 				.setResistance(50000)
 				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
 			"rawCrystalBlock",
-			"saturated_crystal_block",
+			"raw_crystal_block",
 			"rawCrystalBlock",
 			3,
 			Materials.METAL,
-			new MachineTextures().withDefaultTexture("saturated_crystal_block")
+			new MachineTextures().withDefaultTexture("raw_crystal_block")
+		);
+
+		saturatedAlloyBlock = simpleBlock(
+			new BlockBuilder(MOD_ID)
+				.setLuminance(15)
+				.setBlockSound(BlockSounds.METAL)
+				.setHardness(24)
+				.setResistance(50000)
+				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
+			"saturatedAlloyBlock",
+			"saturated_alloy_block",
+			"saturatedAlloyBlock",
+			3,
+			Materials.METAL,
+			new MachineTextures().withDefaultTexture("saturated_signalum_alloy_block")
+		);
+
+		reinforcedCrystalAlloyBlock = simpleBlock(
+			new BlockBuilder(MOD_ID)
+				.setLuminance(1)
+				.setBlockSound(BlockSounds.METAL)
+				.setHardness(24)
+				.setResistance(250000)
+				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
+			"reinforcedCrystalAlloyBlock",
+			"reinforced_crystal_alloy_block",
+			"reinforcedCrystalAlloyBlock",
+			3,
+			Materials.METAL,
+			new MachineTextures().withDefaultTexture("reinforced_crystal_alloy_block")
+		);
+
+		voidAlloyBlock = simpleBlock(
+			new BlockBuilder(MOD_ID)
+				.setBlockSound(BlockSounds.METAL)
+				.setHardness(24)
+				.setResistance(1000000)
+				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
+			"voidAlloyBlock",
+			"void_alloy_block",
+			"voidAlloyBlock",
+			3,
+			Materials.METAL,
+			new MachineTextures().withDefaultTexture("void_alloy_block")
 		);
 
 		awakenedSignalumCrystalBlock = simpleBlock(
 			new BlockBuilder(MOD_ID)
 				.setLuminance(15)
 				.setBlockSound(BlockSounds.GLASS)
-				.setHardness(50)
+				.setHardness(24)
 				.setResistance(1000000)
 				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
 			"awakenedSignalumCrystalBlock",
@@ -447,6 +502,21 @@ public class SIBlocks extends DataInitializer {
 			3,
 			Materials.METAL,
 			new MachineTextures().withDefaultTexture("awakened_crystal_block")
+		);
+
+		awakenedAlloyBlock = simpleBlock(
+			new BlockBuilder(MOD_ID)
+				.setLuminance(15)
+				.setBlockSound(BlockSounds.METAL)
+				.setHardness(24)
+				.setResistance(1000000)
+				.addTags(BlockTags.MINEABLE_BY_PICKAXE),
+			"awakenedAlloyBlock",
+			"awakened_alloy_block",
+			"awakenedAlloyBlock",
+			3,
+			Materials.METAL,
+			new MachineTextures().withDefaultTexture("awakened_alloy_block")
 		);
 
 		dilithiumBlock = simpleBlock(
@@ -1222,6 +1292,37 @@ public class SIBlocks extends DataInitializer {
 			(block) -> new BlockLogicMachine(block, Materials.METAL, Tier.REINFORCED, TileEntityExternalIO::new, "external_io"),
 			new MachineTextures(Tier.BASIC)
 				.withDefaultTexture("reinforced_external_io_blank")
+		);
+
+		reinforcedSatellite = customBlock(defaultBuilder(Tier.REINFORCED).setBlockItem((block -> new ItemBlockSatellite((Block<BlockLogicSatellite>) block))),
+			"reinforced.satellite",
+			"reinforced_satellite",
+			"reinforcedSatellite",
+			3,
+			(block) -> new BlockLogicSatellite(block, Materials.METAL, Tier.REINFORCED, TileEntitySatellite::new),
+			new MachineTextures(Tier.REINFORCED)
+				.withDefaultSideTextures("reinforced_casing_alt")
+				.withDefaultTopTexture("reinforced_satellite_top")
+		);
+
+		reinforcedOrbitalTransceiver = customBlock(defaultBuilder(Tier.REINFORCED).setBlockItem((block -> new ItemBlockOrbitalTransceiver((Block<BlockLogicOrbitalTransceiver>) block))),
+			"reinforced.orbitalTransceiver",
+			"reinforced_orbital_transceiver",
+			"reinforcedOrbitalTransceiver",
+			3,
+			(block) -> new BlockLogicOrbitalTransceiver(block, Materials.METAL, Tier.REINFORCED, TileEntityOrbitalTransceiver::new, "orbital_transceiver"),
+			new MachineTextures(Tier.REINFORCED)
+		);
+
+		holographicProjector = customBlock(defaultBuilder(Tier.REINFORCED)
+			.setLuminance(15)
+			.setBlockItem((block -> new ItemBlockHolographicProjector((Block<BlockLogicHolographicProjector>) block))),
+			"reinforced.projector",
+			"reinforced_holographic_projector",
+			"holographicProjector",
+			3,
+			(block) -> new BlockLogicHolographicProjector(block, Materials.METAL, Tier.REINFORCED, TileEntityHolographicProjector::new, "holographic_projector"),
+			new MachineTextures(Tier.REINFORCED)
 		);
 
 		reinforcedCentrifuge = customBlock(defaultBuilder(Tier.REINFORCED),

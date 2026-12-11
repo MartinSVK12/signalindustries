@@ -1,26 +1,38 @@
 package sunsetsatellite.signalindustries.gui.screens;
 
+import net.fabricmc.api.Environment;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ButtonElement;
 import net.minecraft.client.gui.TooltipElement;
+import net.minecraft.client.gui.popup.PopupBuilder;
+import net.minecraft.client.gui.popup.PopupScreen;
 import net.minecraft.client.render.Lighting;
 import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.client.render.renderer.State;
 import net.minecraft.client.render.texture.Texture;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.net.command.TextFormatting;
 import net.minecraft.core.player.inventory.container.ContainerInventory;
 
 import net.minecraft.core.player.inventory.slot.Slot;
+import org.jetbrains.annotations.NotNull;
 import sunsetsatellite.catalyst.Catalyst;
+import sunsetsatellite.catalyst.fluids.impl.MenuFluid;
 import sunsetsatellite.catalyst.fluids.impl.ScreenFluid;
+import sunsetsatellite.signalindustries.SIItems;
 import sunsetsatellite.signalindustries.gui.menus.MenuDrill;
 import sunsetsatellite.signalindustries.gui.menus.MenuPulsar;
 import sunsetsatellite.signalindustries.interfaces.ITiered;
 import sunsetsatellite.signalindustries.items.base.ItemTiered;
 import sunsetsatellite.signalindustries.items.tools.ItemPulsar;
 import sunsetsatellite.signalindustries.items.tools.ItemSignalumDrill;
+import sunsetsatellite.signalindustries.mp.message.NetworkMessageDisassembleDrill;
 import sunsetsatellite.signalindustries.util.InventorySerializer;
 import sunsetsatellite.signalindustries.util.Tier;
 import sunsetsatellite.signalindustries.util.slot.SlotAttachment;
+import turniplabs.halplibe.helper.EnvironmentHelper;
+import turniplabs.halplibe.helper.network.NetworkHandler;
 
 import java.util.Objects;
 
@@ -76,7 +88,39 @@ public class ScreenDrill extends ScreenFluid {
         }
     }
 
-    @Override
+	@Override
+	public void init() {
+		super.init();
+		int x = (this.width - this.xSize) / 2;
+		int y = (this.height - this.ySize) / 2;
+		buttons.clear();
+		buttons.add(new ButtonElement(0,x+12,y+53,150,20,"/!\\ Disassemble /!\\"));
+	}
+
+	@Override
+	protected void buttonClicked(@NotNull ButtonElement button) {
+		super.buttonClicked(button);
+		if(!button.enabled) return;
+		if(button.id == 0){
+			PopupScreen popup = new PopupBuilder(null, 246)
+				.withLabel("signalindustries.warning")
+				.withMessageBox("warning", 128, "This drill will be disassembled into some of its components.\n"+TextFormatting.RED+"Any remaining energy will be lost!"+TextFormatting.WHITE+"\n\nContinue?", 44)
+				.withButtonGroup("options",new String[]{"/!\\ Disassemble /!\\","Cancel"},new int[]{1,0})
+				.withOnCloseListener((i,map)->{
+					if(i == 1){
+						if(EnvironmentHelper.isMultiplayerClient()){
+							NetworkHandler.sendToServer(new NetworkMessageDisassembleDrill(stack));
+						} else {
+							((ItemSignalumDrill) stack.getItem()).disassemble(player, stack);
+						}
+					}
+				}).build();
+			this.mc.thePlayer.closeScreen();
+			Minecraft.getMinecraft().displayScreen(popup);
+		}
+	}
+
+	@Override
     public void removed() {
         super.removed();
         /*if(isArmor){
@@ -85,6 +129,7 @@ public class ScreenDrill extends ScreenFluid {
         this.stack = player.inventory.getItem(slotIndex);
         //}
         InventorySerializer.saveInvToNBT(stack, fluidSlots.itemInventory, ItemSignalumDrill.class);
+		this.inventorySlots.onCraftGuiClosed(this.mc.thePlayer);
     }
 	@Override
 	public void render(int mx, int my, float partialTick) {

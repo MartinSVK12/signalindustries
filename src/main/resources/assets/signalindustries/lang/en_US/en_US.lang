@@ -120,6 +120,10 @@ item.signalindustries.romChip.precision.name=Precision Control Chip
 item.signalindustries.romChip.precision.desc=Allows other tools or machines to collect materials with silk touch. Try it with an <Automatic Miner> or <Signalite Drill>.
 item.signalindustries.romChip.unlimited.name=Unlimited Power Chip
 item.signalindustries.romChip.unlimited.desc=Allows some machines to ignore their requirements. Creative mode only.
+item.signalindustries.romChip.filter.item.name=Item Filter Chip
+item.signalindustries.romChip.filter.item.desc=Allows for filtering of items in supported machines.
+item.signalindustries.romChip.filter.fluid.name=Fluid Filter Chip
+item.signalindustries.romChip.filter.fluid.desc=Allows for filtering of fluids in supported machines.
 
 item.signalindustries.reinforced.pulsar.name=The Pulsar (Portable)
 item.signalindustries.reinforced.pulsar.desc=A significantly smaller and portable version of the <Pulsar> fitted inside a gauntlet. Still powerful enough to do its job properly.
@@ -245,7 +249,7 @@ tile.signalindustries.basic.conduit.item.sensor.name=Basic Sensor Item Conduit
 tile.signalindustries.basic.conduit.item.sensor.desc=Transfers items faster. Emits a redstone signal depending on what items pass through it.
 
 tile.signalindustries.reinforced.conduit.multi.name=Multi Conduit Frame
-tile.signalindustries.reinforced.conduit.multi.desc=Allows you to place up to 4 of any fluid or energy conduit into the space of one block!
+tile.signalindustries.reinforced.conduit.multi.desc=This block is currently inaccessible.
 
 tile.signalindustries.prototype.inserter.name=Prototype Inserter
 tile.signalindustries.prototype.inserter.desc=Picks up items from the ground or from a connected inventory and inserts them into item conduits.
@@ -716,7 +720,7 @@ tile.signalindustries.basic.dock.name=Dock
 tile.signalindustries.basic.dock.desc=Opens up the inventory of the item inside to surrounding blocks.
 
 tile.signalindustries.reinforced.projector.name=Holographic Projector
-tile.signalindustries.reinforced.projector.desc=Displays messages in the air above itself.
+tile.signalindustries.reinforced.projector.desc=Displays messages or items in the air above itself.
 
 tile.signalindustries.basic.programmer.name=EEPROM Programmer
 tile.signalindustries.basic.programmer.desc=Device for programming and configuring <Triggers>.
@@ -729,9 +733,9 @@ tile.signalindustries.reinforced.dynamo.name=Reinforced Signalite Dynamo
 tile.signalindustries.reinforced.dynamo.desc=Generates more energy that it's basic counterpart.
 
 tile.signalindustries.reinforced.satellite.name=Reinforced Satellite
-tile.signalindustries.reinforced.satellite.desc=A multipurpose satellite that can be released it into the skies. Some machines only work in the range of a activated satellite.
+tile.signalindustries.reinforced.satellite.desc=A multipurpose satellite that can be released into the skies. Some machines only work in the range of a activated satellite.
 tile.signalindustries.reinforced.orbitalTransceiver.name=Reinforced Orbital Transceiver
-tile.signalindustries.reinforced.orbitalTransceiver.desc=Sends and receives items and fluids (including <Signaling Energy>) wirelessly in range of any <Satellite>.
+tile.signalindustries.reinforced.orbitalTransceiver.desc=Sends and receives items and fluids wirelessly in range of any <Satellite>.
 
 tile.signalindustries.reinforced.chunkLoader.name=Spacetime Maintainer
 tile.signalindustries.reinforced.chunkLoader.desc=The functionality of this block has been temporarily disabled.
@@ -794,6 +798,14 @@ tile.signalindustries.dilithiumBlock.name=Block of Dilithium
 tile.signalindustries.dilithiumBlock.desc=A solid block of Dilithium.
 tile.signalindustries.emptyCrystalBlock.name=Block of Crystal Alloy
 tile.signalindustries.emptyCrystalBlock.desc=A solid block of Crystal Alloy.
+tile.signalindustries.saturatedAlloyBlock.name=Block of Saturated Signalite Alloy
+tile.signalindustries.saturatedAlloyBlock.desc=A solid block of Saturated Signalite Alloy.
+tile.signalindustries.reinforcedCrystalAlloyBlock.name=Block of Reinforced Crystal Alloy
+tile.signalindustries.reinforcedCrystalAlloyBlock.desc=A solid block of Reinforced Crystal Alloy.
+tile.signalindustries.voidAlloyBlock.name=Block of Void Alloy
+tile.signalindustries.voidAlloyBlock.desc=A solid block of Void Alloy.
+tile.signalindustries.awakenedAlloyBlock.name=Block of Awakened Alloy
+tile.signalindustries.awakenedAlloyBlock.desc=A solid block of Awakened Alloy.
 tile.signalindustries.rawCrystalBlock.name=Block of Raw Signalite Crystals
 tile.signalindustries.rawCrystalBlock.desc=A solid block of Raw Signalite Crystals.
 tile.signalindustries.awakenedSignalumCrystalBlock.name=Block of Awakened Signalite Crystals
@@ -1346,7 +1358,7 @@ quest.signalindustries.wings.desc=To the skies!\nCan be attached to the back of 
 quest.signalindustries.energyPack.name=Extended Energy Pack
 quest.signalindustries.energyPack.desc=Doubles the capacity of the energy storage inside your <Power Suit>, at the cost of taking up the back attachment point.
 quest.signalindustries.saturatedKey.name=Saturated Key
-quest.signalindustries.saturatedKey.desc=The reward for completing the Reinforced Wrath Beacon challenge.\n\nThis key unlocks access to a machine that will
+quest.signalindustries.saturatedKey.desc=The reward for completing the Reinforced Wrath Beacon challenge.\n\nThis key unlocks access to a very important machine.
 quest.signalindustries.stabilizer.name=Dilithium Stabilizer
 quest.signalindustries.stabilizer.desc=This machine is the inverse to the <Dilithium Booster>, used in some multiblocks to stabilize some kind of action by locally slowing down time instead.
 quest.signalindustries.ignitor.name=Ignitor
@@ -1424,9 +1436,15 @@ container.signalindustries.creationAltar.name=Altar of Creation
 container.signalindustries.propertyInscriber.name=Property Inscriber
 container.signalindustries.drill.name=Signalite Drill
 container.signalindustries.energyMaterializer.name=Energy Materializer
+container.signalindustries.satellite.name=Satellite
+container.signalindustries.orbitalTransceiver.name=Orbital Transceiver
+container.signalindustries.projector.name=Holographic Projector
+container.signalindustries.itemFilterChip.name=Item Filter Chip
+container.signalindustries.fluidFilterChip.name=Fluid Filter Chip
 
 entity.signalindustries.volatileCrystal=Volatile Crystal
 entity.signalindustries.fallingMeteor=Falling Meteor
 entity.signalindustries.energyOrb=Energy Orb
 entity.signalindustries.sunbeam=Sunbeam
 entity.signalindustries.infernal=Infernal
+entity.signalindustries.satellite=Satellite

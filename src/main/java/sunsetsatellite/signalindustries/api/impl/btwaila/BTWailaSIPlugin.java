@@ -19,5 +19,6 @@ public class BTWailaSIPlugin implements BTWailaCustomTooltipPlugin {
         tooltipRegistry.register(new MultiConduitTooltip());
 		tooltipRegistry.register(new ConduitTooltip());
 		tooltipRegistry.register(new FluidConduitTooltip());
+		tooltipRegistry.register(new OwnerTooltip());
 	}
 }

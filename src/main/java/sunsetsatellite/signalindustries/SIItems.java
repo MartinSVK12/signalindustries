@@ -128,6 +128,8 @@ public class SIItems extends DataInitializer {
 	public static Item blankChip;
 	public static Item positionMemoryChip;
 	public static ItemAttachment precisionControlChip;
+	public static Item itemFilterChip;
+	public static Item fluidFilterChip;
 	public static Item unlimitedChip;
 	public static Item condensedMilkCan;
 	public static Item bucketCaramel;
@@ -384,6 +386,8 @@ public class SIItems extends DataInitializer {
 		romChipScan = customItem(() -> new ItemRomChip("romChip.scan", key("item/rom_chip_scab"), item("romChipScan")), "chip4").setMaxStackSize(1);
 
 		positionMemoryChip = customItem(() -> new ItemPositionChip("romChip.position", key("item/position_chip"), item("positionMemoryChip")), "position_chip").setMaxStackSize(1);
+		itemFilterChip = customItem(() -> new ItemFilterChip("romChip.filter.item", key("item/item_filter_chip"), item("itemFilterChip")), "item_filter_chip").setMaxStackSize(1);
+		fluidFilterChip = customItem(() -> new ItemFluidFilterChip("romChip.filter.fluid", key("item/fluid_filter_chip"), item("fluidFilterChip")), "fluid_filter_chip").setMaxStackSize(1);
 
 		nullTrigger = customItem(() -> new ItemTrigger("trigger.null", key("item/trigger"), item("nullTrigger")), "trigger").setMaxStackSize(1);
 

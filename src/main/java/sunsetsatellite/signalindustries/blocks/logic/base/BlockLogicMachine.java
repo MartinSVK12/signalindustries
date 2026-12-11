@@ -13,8 +13,10 @@ import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.catalyst.multiblocks.IMultiblock;
 import sunsetsatellite.signalindustries.SIAchievements;
 import sunsetsatellite.signalindustries.SIMultiblocks;
+import sunsetsatellite.signalindustries.interfaces.ITiedToOwner;
 import sunsetsatellite.signalindustries.util.SIMultiblock;
 import sunsetsatellite.signalindustries.util.Tier;
+import turniplabs.halplibe.helper.EnvironmentHelper;
 
 import java.util.function.Supplier;
 
@@ -68,6 +70,9 @@ public class BlockLogicMachine extends BlockLogicMachineBase {
 					player.sendTranslatedChatMessage("event.signalindustries.invalidMultiblock");
 					return true;
 				}
+			}
+			if(tile instanceof ITiedToOwner tiedToOwner){
+				if(!EnvironmentHelper.isSingleplayerClient() &&tiedToOwner.getOwner() != null && !player.uuid.equals(tiedToOwner.getOwner())) return false;
 			}
 			Catalyst.displayGui(player, tile, key("gui/" + guiId));
 		} else {

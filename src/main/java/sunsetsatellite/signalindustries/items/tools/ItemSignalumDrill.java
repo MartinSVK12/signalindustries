@@ -86,11 +86,45 @@ public class ItemSignalumDrill extends ItemToolPickaxe implements ITiered, IItem
 		gui.drawStringShadow(fontRenderer,getModeString(drill), j, i += 10, 0xFFFFFFFF);*/
 	}
 
+	public void disassemble(Player player, ItemStack stack) {
+		if(stack == null || !(stack.getItem() instanceof ItemSignalumDrill)) return;
+		switch (tier){
+			case BASIC -> {
+				player.inventory.setItem(player.inventory.getCurrentSlot(),SIItems.basicDrillBit.getDefaultStack());
+				ItemStack s = SIItems.basicDrillCasing.getDefaultStack();
+				player.inventory.insertItem(s, false);
+				if(s.stackSize > 0){
+					player.dropPlayerItem(s);
+				}
+				player.sendMessage("Drill disassembled!");
+			}
+			case REINFORCED -> {
+				player.inventory.setItem(player.inventory.getCurrentSlot(),SIItems.reinforcedDrillBit.getDefaultStack());
+				ItemStack s = SIItems.reinforcedDrillCasing.getDefaultStack();
+				player.inventory.insertItem(s, false);
+				if(s.stackSize > 0){
+					player.dropPlayerItem(s);
+				}
+				player.sendMessage("Drill disassembled!");
+			}
+		}
+		InventoryDrill drill = new InventoryDrill(stack);
+		drill.load();
+		for (int i = 0; i < drill.getContainerSize(); i++) {
+			ItemStack s = drill.getItem(i);
+			if(s != null){
+				player.inventory.insertItem(s, false);
+				if(s.stackSize > 0){
+					player.dropPlayerItem(s);
+				}
+			}
+		}
+	}
+
 	public enum DrillMode {
         NORMAL,
         X3,
         X3_UNSAFE,
-		DISASSEMBLE
     }
 
     public String getModeString(ItemStack stack) {
@@ -99,7 +133,6 @@ public class ItemSignalumDrill extends ItemToolPickaxe implements ITiered, IItem
 		    case NORMAL -> TextFormatting.GRAY + "Normal";
 		    case X3 -> TextFormatting.YELLOW + "3x3";
 		    case X3_UNSAFE -> TextFormatting.RED + "3x3 (Unsafe)";
-			case DISASSEMBLE -> TextFormatting.ORANGE + "/!\\ Disassemble /!\\";
 	    };
 	}
 
@@ -195,7 +228,7 @@ public class ItemSignalumDrill extends ItemToolPickaxe implements ITiered, IItem
 
 	@Override
 	public @Nullable ItemStack onUse(@NotNull ItemStack selfStack, @NotNull World world, @NotNull Player player) {
-		if(getMode(selfStack) == DrillMode.DISASSEMBLE) {
+		/*if(getMode(selfStack) == DrillMode.DISASSEMBLE) {
 			if(player.isSneaking()) {
 				switch (tier){
 					case BASIC -> {
@@ -210,7 +243,8 @@ public class ItemSignalumDrill extends ItemToolPickaxe implements ITiered, IItem
 					}
 				}
 			}
-		} else if(player.isSneaking()){
+		}  */
+		if(player.isSneaking()){
 			Catalyst.displayGui(player, new InventoryDrill(selfStack), player.inventory.getCurrentSlot(), false, key("gui/drill"));
 		}
 		return super.onUse(selfStack, world, player);

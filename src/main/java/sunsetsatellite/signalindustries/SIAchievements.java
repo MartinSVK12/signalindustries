@@ -51,6 +51,7 @@ public class SIAchievements extends DataInitializer {
     public static Achievement BOOST;
     public static Achievement WINGS;
     public static Achievement HORIZONS;
+	public static Achievement SATELLITE;
     public static Achievement REACTOR;
     public static Achievement RISING_ABOVE;
     public static Achievement BLOOD_MOON;
@@ -109,6 +110,7 @@ public class SIAchievements extends DataInitializer {
 		FALSE_ETERNITY = new Achievement(id("false_eternity"), langKey("falseEternity"), SIBlocks.dimensionalShardOre, TELEPORT_FAIL).registerAchievement();
 		BOOST = new Achievement(id("boost"), langKey("boost"), SIBlocks.dilithiumBooster, DILITHIUM).registerAchievement();
 		WINGS = new Achievement(id("wings"), langKey("wings"), SIItems.crystalWings, POWER_SUIT).registerAchievement();
+		SATELLITE = new Achievement(id("satellite"), langKey("satellite"), SIBlocks.reinforcedSatellite, REINFORCED).registerAchievement();
 		HORIZONS = new Achievement(id("horizons"), langKey("horizons"), SIBlocks.reinforcedEnergyConnector, REINFORCED).registerAchievement();
 		REACTOR = new Achievement(id("reactor"), langKey("reactor"), SIBlocks.signalumReactorCore, HORIZONS).registerAchievement();
 		RISING_ABOVE = new Achievement(id("rising_above"), langKey("risingAbove"), SIItems.awakenedSignalumFragment, REACTOR).registerAchievement();
@@ -169,6 +171,7 @@ public class SIAchievements extends DataInitializer {
 		SIGNAL_INDUSTRIES.addAchievement(FALSE_ETERNITY, 17, 2);
 		SIGNAL_INDUSTRIES.addAchievement(BOOST, 5, -1);
 		SIGNAL_INDUSTRIES.addAchievement(WINGS, 1, -3);
+		SIGNAL_INDUSTRIES.addAchievement(SATELLITE, -1, 1);
 		SIGNAL_INDUSTRIES.addAchievement(HORIZONS, 9, 0);
 		SIGNAL_INDUSTRIES.addAchievement(REACTOR, 9, 2);
 		SIGNAL_INDUSTRIES.addAchievement(RISING_ABOVE, 9, 4);

@@ -2595,5 +2595,181 @@
       "meta": 0
     },
     "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/saturated_alloy_block_to_ingots",
+    "type": "minecraft:crafting/shapeless",
+    "inputs": [
+      {
+        "stack": {
+          "key": "tile.signalindustries.saturatedAlloyBlock",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "item.signalindustries.saturatedSignalumAlloyIngot",
+      "amount": 9,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/reinforced_crystal_alloy_block_to_ingots",
+    "type": "minecraft:crafting/shapeless",
+    "inputs": [
+      {
+        "stack": {
+          "key": "tile.signalindustries.reinforcedCrystalAlloyBlock",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "item.signalindustries.reinforcedCrystalAlloyIngot",
+      "amount": 9,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/awakened_alloy_block_to_ingots",
+    "type": "minecraft:crafting/shapeless",
+    "inputs": [
+      {
+        "stack": {
+          "key": "tile.signalindustries.awakenedAlloyBlock",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "item.signalindustries.awakenedAlloyIngot",
+      "amount": 9,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/void_alloy_block_to_ingots",
+    "type": "minecraft:crafting/shapeless",
+    "inputs": [
+      {
+        "stack": {
+          "key": "tile.signalindustries.voidAlloyBlock",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "item.signalindustries.voidAlloyIngot",
+      "amount": 9,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/saturated_alloy_ingots_to_block",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "SSS",
+      "SSS",
+      "SSS"
+    ],
+    "symbols": [
+      {
+        "symbol": "S",
+        "stack": {
+          "key": "item.signalindustries.saturatedSignalumAlloyIngot",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "tile.signalindustries.saturatedAlloyBlock",
+      "amount": 1,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/reinforced_crystal_alloy_ingots_to_block",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "RRR",
+      "RRR",
+      "RRR"
+    ],
+    "symbols": [
+      {
+        "symbol": "R",
+        "stack": {
+          "key": "item.signalindustries.reinforcedCrystalAlloyIngot",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "tile.signalindustries.reinforcedCrystalAlloyBlock",
+      "amount": 1,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/void_alloy_ingots_to_block",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "VVV",
+      "VVV",
+      "VVV"
+    ],
+    "symbols": [
+      {
+        "symbol": "V",
+        "stack": {
+          "key": "item.signalindustries.voidAlloyIngot",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "tile.signalindustries.voidAlloyBlock",
+      "amount": 1,
+      "meta": 0
+    },
+    "consumeContainers": false
+  },
+  {
+    "name": "signalindustries:workbench/awakened_alloy_ingots_to_block",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "AAA",
+      "AAA",
+      "AAA"
+    ],
+    "symbols": [
+      {
+        "symbol": "A",
+        "stack": {
+          "key": "item.signalindustries.awakenedAlloyIngot",
+          "amount": 1,
+          "meta": 0
+        }
+      }
+    ],
+    "result": {
+      "key": "tile.signalindustries.awakenedAlloyBlock",
+      "amount": 1,
+      "meta": 0
+    },
+    "consumeContainers": false
   }
 ]

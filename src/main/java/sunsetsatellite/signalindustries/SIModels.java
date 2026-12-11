@@ -28,6 +28,7 @@ import sunsetsatellite.signalindustries.entities.*;
 import sunsetsatellite.signalindustries.entities.render.*;
 import sunsetsatellite.signalindustries.items.models.*;
 import sunsetsatellite.signalindustries.render.*;
+import sunsetsatellite.signalindustries.tiles.TileEntityHolographicProjector;
 import sunsetsatellite.signalindustries.tiles.TileEntityStorageContainer;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityConduit;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityFluidConduit;
@@ -94,6 +95,11 @@ public class SIModels {
 		dispatcher.addDispatch(reinforcedIgnitor, new BlockModelIgnitor(reinforcedIgnitor));
 
 		dispatcher.addDispatch(pulsarBlock, new BlockModelPulsar<>(pulsarBlock));
+
+		dispatcher.addDispatch(reinforcedSatellite, new BlockModelGenericRotatable<>(reinforcedSatellite, BlockModelDispatcher.loadDataModel("signalindustries:block/reinforced_satellite")));
+		dispatcher.addDispatch(reinforcedOrbitalTransceiver, new BlockModelOrbitalTransceiver<>(reinforcedOrbitalTransceiver));
+
+		dispatcher.addDispatch(holographicProjector, new BlockModelHolographicProjector<>(holographicProjector));
 
 		dispatcher.addDispatch(basicWrathBeacon, new BlockModelMachine(basicWrathBeacon, blockTextures.get(basicWrathBeacon)));
 		dispatcher.addDispatch(reinforcedWrathBeacon, new BlockModelMachine(reinforcedWrathBeacon, blockTextures.get(reinforcedWrathBeacon)));
@@ -168,6 +174,7 @@ public class SIModels {
 		dispatcher.assignRenderer(EntityShockwave.class, new ShockwaveRenderer());
 		dispatcher.assignRenderer(ProjectileSunbeam.class, new SunbeamRenderer());
 		dispatcher.assignRenderer(ProjectileFallingMeteor.class, new FallingMeteorRenderer());
+		dispatcher.assignRenderer(ProjectileSatellite.class, new SatelliteEntityRenderer());
 		dispatcher.assignRenderer(ProjectileEnergyOrb.class, new EntityRendererSprite<>(TextureRegistry.getTexture("signalindustries:item/energyorb")));
 	}
 
@@ -201,6 +208,7 @@ public class SIModels {
 		dispatcher.assignRenderer(TileEntityEncapsulator.class, new RenderEncapsulator());
 		dispatcher.assignRenderer(TileEntityGigaTrommel.class, new RenderMultiblock());
 		dispatcher.assignRenderer(TileEntityCreationAltar.class, new RenderMultiblock());
+		dispatcher.assignRenderer(TileEntityHolographicProjector.class, new RenderProjector());
 
 	}
 

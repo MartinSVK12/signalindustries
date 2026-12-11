@@ -12,9 +12,7 @@ import sunsetsatellite.signalindustries.gui.screens.ScreenMultiConduitConfig;
 import sunsetsatellite.signalindustries.invs.*;
 import sunsetsatellite.signalindustries.powersuit.InventoryPowerSuit;
 import sunsetsatellite.signalindustries.powersuit.MenuPowerSuit;
-import sunsetsatellite.signalindustries.tiles.TileEntityExternalIO;
-import sunsetsatellite.signalindustries.tiles.TileEntityFilter;
-import sunsetsatellite.signalindustries.tiles.TileEntityRedstoneClock;
+import sunsetsatellite.signalindustries.tiles.*;
 import sunsetsatellite.signalindustries.tiles.base.TileEntityCoverable;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityItemConduit;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityMultiConduit;
@@ -72,6 +70,8 @@ public class SignalIndustriesServer implements DedicatedServerModInitializer {
 		Catalyst.GUIS.register(key("gui/multi_conduit"), new GuiEntry<>(TileEntityMultiConduit.class, null));
 		Catalyst.GUIS.register(key("gui/encapsulator"), new GuiEntry<>(TileEntityEncapsulator.class, MenuEncapsulator.class));
 		Catalyst.GUIS.register(key("gui/inscriber"), new GuiEntry<>(TileEntityPropertyInscriber.class, MenuMachine.class));
+		Catalyst.GUIS.register(key("gui/orbital_transceiver"), new GuiEntry<>(TileEntityOrbitalTransceiver.class, MenuOrbitalTransceiver.class));
+		Catalyst.GUIS.register(key("gui/holographic_projector"), new GuiEntry<>(TileEntityHolographicProjector.class, MenuHolographicProjector.class));
 
 		Catalyst.GUIS.register(key("gui/sensor_item_conduit"), new GuiEntry<>(TileEntityItemConduit.class, MenuSensorPipe.class));
 
@@ -101,5 +101,7 @@ public class SignalIndustriesServer implements DedicatedServerModInitializer {
 		Catalyst.GUIS.register(key("gui/blueprint"), new GuiEntry<>(InventoryBlueprint.class, MenuBlueprint.class));
 		Catalyst.GUIS.register(key("gui/drill"), new GuiEntry<>(InventoryDrill.class, MenuDrill.class));
 		Catalyst.GUIS.register(key("gui/energy_materializer"), new GuiEntry<>(InventoryEnergyMaterializer.class, MenuEnergyMaterializerAttachment.class));
+		Catalyst.GUIS.register(key("gui/item_filter_chip"), new GuiEntry<>(InventoryItemFilterChip.class, MenuItemFilterChip.class));
+		Catalyst.GUIS.register(key("gui/fluid_filter_chip"), new GuiEntry<>(InventoryFluidFilterChip.class, MenuFluidFilterChip.class));
 	}
 }

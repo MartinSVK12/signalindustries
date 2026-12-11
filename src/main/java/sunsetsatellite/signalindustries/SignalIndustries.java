@@ -160,6 +160,9 @@ public class SignalIndustries implements ModInitializer {
 		TileEntityDispatcher.addMapping(TileEntityGigaTrommel.class, id("giga_trommel"));
 		TileEntityDispatcher.addMapping(TileEntityPropertyInscriber.class, id("property_inscriber"));
 		TileEntityDispatcher.addMapping(TileEntityCreationAltar.class, id("creation_altar"));
+		TileEntityDispatcher.addMapping(TileEntitySatellite.class, id("satellite"));
+		TileEntityDispatcher.addMapping(TileEntityOrbitalTransceiver.class, id("orbital_transceiver"));
+		TileEntityDispatcher.addMapping(TileEntityHolographicProjector.class, id("holographic_projector"));
 
 		LOGGER.info("Registering entities...");
 		EntityDispatcher.getInstance().addMapping(ProjectileCrystal.class, id("volatile_crystal"), ProjectileCrystal::new, "entity.signalindustries.volatileCrystal");
@@ -169,6 +172,7 @@ public class SignalIndustries implements ModInitializer {
 		EntityDispatcher.getInstance().addMapping(MobInfernal.class, id("infernal"), MobInfernal::new, "entity.signalindustries.infernal");
 		EntityDispatcher.getInstance().addMapping(EntityRealityTear.class, id("reality_tear"), EntityRealityTear::new, "entity.signalindustries.realityTear");
 		EntityDispatcher.getInstance().addMapping(EntityShockwave.class, id("shockwave"), EntityShockwave::new, "entity.signalindustries.shockwave");
+		EntityDispatcher.getInstance().addMapping(ProjectileSatellite.class, id("satellite"), ProjectileSatellite::new, "entity.signalindustries.satellite");
 
 		NetEntityHandler.registerNetworkEntry(new NetEntryVolatileCrystal(), config.getInt("EntityIDs.volatileCrystalId"));
 		NetEntityHandler.registerNetworkEntry(new NetEntryFallingMeteor(), config.getInt("EntityIDs.fallingMeteorId"));
@@ -193,6 +197,9 @@ public class SignalIndustries implements ModInitializer {
 		NetworkHandler.registerNetworkMessage(NetworkMessageSensorPipeSetFilter::new);
 		NetworkHandler.registerNetworkMessage(NetworkMessagePowerSuitRemoteSync::new);
 		NetworkHandler.registerNetworkMessage(NetworkMessageRedstoneCoverSetFilter::new);
+		NetworkHandler.registerNetworkMessage(NetworkMessageOrbitalTransceiverConfig::new);
+		NetworkHandler.registerNetworkMessage(NetworkMessageDisassembleDrill::new);
+		NetworkHandler.registerNetworkMessage(NetworkMessageHolographicProjectorData::new);
 
 		LOGGER.info("Registering tags...");
 		BlockTags.TAG_LIST.add(SIGNALUM_CONDUITS_CONNECT);

@@ -51,9 +51,7 @@ import sunsetsatellite.signalindustries.invs.*;
 import sunsetsatellite.signalindustries.powersuit.InventoryPowerSuit;
 import sunsetsatellite.signalindustries.powersuit.MenuPowerSuit;
 import sunsetsatellite.signalindustries.powersuit.ScreenPowerSuit;
-import sunsetsatellite.signalindustries.tiles.TileEntityExternalIO;
-import sunsetsatellite.signalindustries.tiles.TileEntityFilter;
-import sunsetsatellite.signalindustries.tiles.TileEntityRedstoneClock;
+import sunsetsatellite.signalindustries.tiles.*;
 import sunsetsatellite.signalindustries.tiles.base.TileEntityCoverable;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityItemConduit;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityMultiConduit;
@@ -135,6 +133,8 @@ public class SignalIndustriesClient implements ClientModInitializer {
 		Catalyst.GUIS.register(key("gui/multi_conduit"), new TileGuiEntry<>(TileEntityMultiConduit.class, null, ScreenMultiConduitConfig::new));
 		Catalyst.GUIS.register(key("gui/encapsulator"), new TileGuiEntry<>(TileEntityEncapsulator.class, MenuEncapsulator.class, ScreenEncapsulator::new));
 		Catalyst.GUIS.register(key("gui/inscriber"), new TileGuiEntry<>(TileEntityPropertyInscriber.class, MenuMachine.class, ScreenInscriber::new));
+		Catalyst.GUIS.register(key("gui/orbital_transceiver"), new TileGuiEntry<>(TileEntityOrbitalTransceiver.class, MenuOrbitalTransceiver.class, ScreenOrbitalTransceiver::new));
+		Catalyst.GUIS.register(key("gui/holographic_projector"), new TileGuiEntry<>(TileEntityHolographicProjector.class, MenuHolographicProjector.class, ScreenHolographicProjector::new));
 
 		Catalyst.GUIS.register(key("gui/restrict_item_conduit"), new TileGuiEntry<>(TileEntityItemConduit.class, null, ScreenRestrictPipeConfig::new));
 		Catalyst.GUIS.register(key("gui/sensor_item_conduit"), new TileGuiEntry<>(TileEntityItemConduit.class, MenuSensorPipe.class, ScreenSensorPipeConfig::new));
@@ -166,6 +166,8 @@ public class SignalIndustriesClient implements ClientModInitializer {
 		Catalyst.GUIS.register(key("gui/blueprint"), new ItemGuiEntry<>(InventoryBlueprint.class, MenuBlueprint.class, ScreenBlueprint::new));
 		Catalyst.GUIS.register(key("gui/drill"), new ItemGuiEntry<>(InventoryDrill.class, MenuDrill.class, ScreenDrill::new));
 		Catalyst.GUIS.register(key("gui/energy_materializer"), new ItemGuiEntry<>(InventoryEnergyMaterializer.class, MenuEnergyMaterializerAttachment.class, ScreenEnergyMaterializerAttachment::new));
+		Catalyst.GUIS.register(key("gui/item_filter_chip"), new ItemGuiEntry<>(InventoryItemFilterChip.class, MenuItemFilterChip.class, ScreenItemFilterChip::new));
+		Catalyst.GUIS.register(key("gui/fluid_filter_chip"), new ItemGuiEntry<>(InventoryFluidFilterChip.class, MenuFluidFilterChip.class, ScreenFluidFilterChip::new));
 
 		LOGGER.info("Registering options...");
 		for (Field field : SIKeybinds.class.getDeclaredFields()) {
