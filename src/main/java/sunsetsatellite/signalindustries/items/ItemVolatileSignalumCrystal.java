@@ -19,6 +19,7 @@ public class ItemVolatileSignalumCrystal extends Item {
 			return super.onUse(selfStack, world, player);
 		}
 		world.entityJoinedWorld(new ProjectileCrystal(world, player));
+		selfStack.consumeItem(player);
 		return super.onUse(selfStack, world, player);
 	}
 }
