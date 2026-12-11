@@ -1441,6 +1441,7 @@ container.signalindustries.orbitalTransceiver.name=Orbital Transceiver
 container.signalindustries.projector.name=Holographic Projector
 container.signalindustries.itemFilterChip.name=Item Filter Chip
 container.signalindustries.fluidFilterChip.name=Fluid Filter Chip
+container.signalindustries.recipeMaker.name=Recipe Maker
 
 entity.signalindustries.volatileCrystal=Volatile Crystal
 entity.signalindustries.fallingMeteor=Falling Meteor

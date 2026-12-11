@@ -2771,5 +2771,53 @@
       "meta": 0
     },
     "consumeContainers": false
+  },
+  {
+    "name": "minecraft:workbench/item_filter_chip",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "5",
+      "8"
+    ],
+    "symbols": [
+      {
+        "symbol": "5",
+        "group": "minecraft:chests"
+      },
+      {
+        "symbol": "8",
+        "stack": {
+          "id": "signalindustries:item/blank_chip"
+        }
+      }
+    ],
+    "result": {
+      "id": "signalindustries:item/item_filter_chip"
+    }
+  },
+  {
+    "name": "minecraft:workbench/fluid_filter_chip",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "5",
+      "8"
+    ],
+    "symbols": [
+      {
+        "symbol": "5",
+        "stack": {
+          "id": "minecraft:block/glass"
+        }
+      },
+      {
+        "symbol": "8",
+        "stack": {
+          "id": "signalindustries:item/blank_chip"
+        }
+      }
+    ],
+    "result": {
+      "id": "signalindustries:item/fluid_filter_chip"
+    }
   }
 ]

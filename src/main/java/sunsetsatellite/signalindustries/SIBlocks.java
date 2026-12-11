@@ -274,6 +274,7 @@ public class SIBlocks extends DataInitializer {
 	public static Block<? extends BlockLogic> voidContainer;
 	public static Block<? extends BlockLogic> redstoneClock;
 	public static Block<? extends BlockLogic> fuelCellBlock;
+	public static Block<? extends BlockLogic> recipeMaker;
 
 	public static Block<? extends BlockLogic> lunarTotem;
 	public static Block<? extends BlockLogic> solarTotem;
@@ -2250,6 +2251,16 @@ public class SIBlocks extends DataInitializer {
 			1,
 			(block) -> new BlockLogicSolarTotem(block, Materials.STONE),
 			new MachineTextures()
+		);
+
+		recipeMaker = customBlock(defaultBuilder(Tier.INFINITE),
+			"recipeMaker",
+			"recipe_maker",
+			"recipeMaker",
+			1,
+			(block) -> new BlockLogicMachine(block, Materials.STONE, Tier.INFINITE, TileEntityRecipeMaker::new, "recipe_maker"),
+			new MachineTextures()
+				.withDefaultTexture("recipe_maker")
 		);
 
 		dilithiumOre.withTags(ORE_BLOCK);

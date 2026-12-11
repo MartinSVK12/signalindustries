@@ -2670,5 +2670,119 @@
       "meta": 0
     },
     "consumeContainers": false
+  },
+  {
+    "name": "minecraft:workbench/reinforced_orbital_transceiver",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "121",
+      " 5 ",
+      " 8 "
+    ],
+    "symbols": [
+      {
+        "symbol": "1",
+        "stack": {
+          "id": "signalindustries:item/crystal_alloy_plate"
+        }
+      },
+      {
+        "symbol": "2",
+        "stack": {
+          "id": "signalindustries:item/signalite_crystal"
+        }
+      },
+      {
+        "symbol": "5",
+        "stack": {
+          "id": "signalindustries:item/reinforced_energy_core"
+        }
+      },
+      {
+        "symbol": "8",
+        "stack": {
+          "id": "signalindustries:item/reinforced_crystal_alloy_plate"
+        }
+      }
+    ],
+    "result": {
+      "id": "signalindustries:block/reinforced_orbital_transceiver"
+    }
+  },
+  {
+    "name": "minecraft:workbench/reinforced_satellite",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      " 2 ",
+      "454",
+      "787"
+    ],
+    "symbols": [
+      {
+        "symbol": "2",
+        "stack": {
+          "id": "signalindustries:item/saturated_signalite_alloy_plate"
+        }
+      },
+      {
+        "symbol": "4",
+        "stack": {
+          "id": "signalindustries:item/signalum_alloy_mesh"
+        }
+      },
+      {
+        "symbol": "5",
+        "stack": {
+          "id": "signalindustries:block/reinforced_machine_block"
+        }
+      },
+      {
+        "symbol": "7",
+        "stack": {
+          "id": "signalindustries:item/reinforced_energy_core"
+        }
+      },
+      {
+        "symbol": "8",
+        "stack": {
+          "id": "signalindustries:block/reinforced_crystal_alloy_block"
+        }
+      }
+    ],
+    "result": {
+      "id": "signalindustries:block/reinforced_satellite"
+    }
+  },
+  {
+    "name": "minecraft:workbench/reinforced_holographic_projector",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "2",
+      "5",
+      "8"
+    ],
+    "symbols": [
+      {
+        "symbol": "2",
+        "stack": {
+          "id": "minecraft:block/glass"
+        }
+      },
+      {
+        "symbol": "5",
+        "stack": {
+          "id": "signalindustries:item/signalite_crystal"
+        }
+      },
+      {
+        "symbol": "8",
+        "stack": {
+          "id": "signalindustries:item/reinforced_crystal_alloy_plate"
+        }
+      }
+    ],
+    "result": {
+      "id": "signalindustries:block/reinforced_holographic_projector"
+    }
   }
 ]

@@ -72,6 +72,7 @@ public class SignalIndustriesServer implements DedicatedServerModInitializer {
 		Catalyst.GUIS.register(key("gui/inscriber"), new GuiEntry<>(TileEntityPropertyInscriber.class, MenuMachine.class));
 		Catalyst.GUIS.register(key("gui/orbital_transceiver"), new GuiEntry<>(TileEntityOrbitalTransceiver.class, MenuOrbitalTransceiver.class));
 		Catalyst.GUIS.register(key("gui/holographic_projector"), new GuiEntry<>(TileEntityHolographicProjector.class, MenuHolographicProjector.class));
+		Catalyst.GUIS.register(key("gui/recipe_maker"), new GuiEntry<>(TileEntityRecipeMaker.class, MenuRecipeMaker.class));
 
 		Catalyst.GUIS.register(key("gui/sensor_item_conduit"), new GuiEntry<>(TileEntityItemConduit.class, MenuSensorPipe.class));
 
