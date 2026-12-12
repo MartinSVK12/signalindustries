@@ -2,11 +2,13 @@ package sunsetsatellite.signalindustries.items.attachments;
 
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.World;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 import sunsetsatellite.catalyst.Catalyst;
+import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.signalindustries.interfaces.IPowerSuit;
 import sunsetsatellite.signalindustries.invs.InventoryBackpack;
 import sunsetsatellite.signalindustries.util.AttachmentPoint;
@@ -37,14 +39,14 @@ public class ItemBackpackAttachment extends ItemTieredAttachment {
     }
 
     @Override
-    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
         if (!world.isClientSide) {
             Catalyst.displayGui(player, new InventoryBackpack(stack), player.inventory.getCurrentSlot(), true, key("gui/backpack"));
         }
     }
 
     @Override
-    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
 
     }
 

@@ -8,9 +8,9 @@ import net.minecraft.client.render.font.FontRenderer;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.net.command.TextFormatting;
-import net.minecraft.core.net.packet.PacketAddParticle;
+import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.World;
-import net.minecraft.server.MinecraftServer;
+import org.jetbrains.annotations.Nullable;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 import sunsetsatellite.catalyst.Catalyst;
 import sunsetsatellite.catalyst.core.util.vector.Vec3f;
@@ -21,7 +21,7 @@ import sunsetsatellite.signalindustries.entities.EntityShockwave;
 import sunsetsatellite.signalindustries.interfaces.IHasOverlay;
 import sunsetsatellite.signalindustries.interfaces.IPowerSuit;
 import sunsetsatellite.signalindustries.interfaces.mixins.IWarpPlayer;
-import sunsetsatellite.signalindustries.invs.InventoryPulsar;
+import sunsetsatellite.signalindustries.invs.InventoryPulsarAttachment;
 import sunsetsatellite.signalindustries.util.AttachmentPoint;
 import sunsetsatellite.signalindustries.util.Tier;
 import turniplabs.halplibe.helper.EnvironmentHelper;
@@ -61,7 +61,7 @@ public class ItemPulsarAttachment extends ItemTieredAttachment implements IHasOv
     }
 
     @Override
-    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
         if (!stack.getData().getBoolean("charging") && stack.getData().getByte("charge") < 100 && shift && signalumPowerSuit.getEnergy() > 0) {
             stack.getData().putBoolean("charging", true);
             return;
@@ -94,10 +94,10 @@ public class ItemPulsarAttachment extends ItemTieredAttachment implements IHasOv
     }
 
     @Override
-    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
         if (!world.isClientSide) {
             if (!stack.getData().getBoolean("charging")) {
-                Catalyst.displayGui(player, new InventoryPulsar(stack), player.inventory.getCurrentSlot(), true, key("gui/pulsar_attch"));
+                Catalyst.displayGui(player, new InventoryPulsarAttachment(stack), player.inventory.getCurrentSlot(), true, key("gui/pulsar_attch"));
             }
         }
     }

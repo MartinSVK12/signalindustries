@@ -56,6 +56,7 @@ public class SIConfig {
         defaultConfig.addEntry("EntityIDs.sunbeamId", 53);
 		defaultConfig.addEntry("EntityIDs.shockwaveId", 54);
 		defaultConfig.addEntry("EntityIDs.realityTearId", 55);
+		defaultConfig.addEntry("EntityIDs.satelliteId", 56);
         defaultConfig.addEntry("WorldGen.signaliteGeodeChance", "Default is 10.", 10);
         defaultConfig.addEntry("WorldGen.ironMeteorChance", "Default is 256", 256);
         defaultConfig.addEntry("WorldGen.signaliteMeteorChance", "Default is 512", 512);
@@ -178,6 +179,16 @@ public class SIConfig {
 
 			if(!rawConfig.contains("EntityIDs.realityTearId")){
 				defaultConfig.addEntry("EntityIDs.realityTearId", 55);
+				changed = true;
+			}
+
+			try {
+				if (!rawConfig.contains("EntityIDs.satelliteId")) {
+					defaultConfig.addEntry("EntityIDs.satelliteId", 56);
+					changed = true;
+				}
+			} catch (NullPointerException e) {
+				rawConfig.addEntry("EntityIDs.satelliteId", 56);
 				changed = true;
 			}
 

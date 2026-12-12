@@ -181,6 +181,7 @@ public class SignalIndustries implements ModInitializer {
 		NetEntityHandler.registerNetworkEntry(new NetEntryEnergyOrb(), config.getInt("EntityIDs.energyOrbId"));
 		NetEntityHandler.registerNetworkEntry(new NetEntrySunbeam(), config.getInt("EntityIDs.sunbeamId"));
 		NetEntityHandler.registerNetworkEntry(new NetEntryShockwave(), config.getInt("EntityIDs.shockwaveId"));
+		NetEntityHandler.registerNetworkEntry(new NetEntrySatellite(), config.getIntOrDefault("EntityIDs.satelliteId",56));
 
 		LOGGER.info("Registering packets...");
 		NetworkHandler.registerNetworkMessage(NetworkMessageRecipeIdChange::new);

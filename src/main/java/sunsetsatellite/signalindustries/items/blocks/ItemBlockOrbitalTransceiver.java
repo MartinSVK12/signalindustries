@@ -14,6 +14,7 @@ import sunsetsatellite.signalindustries.blocks.logic.BlockLogicOrbitalTransceive
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicSatellite;
 import sunsetsatellite.signalindustries.tiles.TileEntityOrbitalTransceiver;
 import sunsetsatellite.signalindustries.tiles.TileEntitySatellite;
+import turniplabs.halplibe.helper.EnvironmentHelper;
 
 public class ItemBlockOrbitalTransceiver extends ItemBlock<BlockLogicOrbitalTransceiver> {
 	public ItemBlockOrbitalTransceiver(@NotNull Block<BlockLogicOrbitalTransceiver> block) {
@@ -23,12 +24,14 @@ public class ItemBlockOrbitalTransceiver extends ItemBlock<BlockLogicOrbitalTran
 	@Override
 	public boolean onUseOnBlock(@NotNull ItemStack selfStack, @NotNull World world, @Nullable Player player, @NotNull TilePosc blockPos, @NotNull Side side, double xHit, double yHit) {
 		boolean b = super.onUseOnBlock(selfStack, world, player, blockPos, side, xHit, yHit);
-		if (!world.canPlaceInsideBlock(blockPos)) {
-			blockPos = blockPos.add(side.direction(), new TilePos());
-		}
-		if(player != null){
-			if(world.getTileEntity(blockPos) instanceof TileEntityOrbitalTransceiver transceiver){
-				transceiver.setOwner(player);
+		if(!EnvironmentHelper.isMultiplayerClient() && b){
+			if (!world.canPlaceInsideBlock(blockPos)) {
+				blockPos = blockPos.add(side.direction(), new TilePos());
+			}
+			if(player != null){
+				if(world.getTileEntity(blockPos) instanceof TileEntityOrbitalTransceiver transceiver){
+					transceiver.setOwner(player);
+				}
 			}
 		}
 		return b;

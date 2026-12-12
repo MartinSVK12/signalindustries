@@ -5,13 +5,14 @@ import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.fluids.util.Fluid;
 import sunsetsatellite.catalyst.fluids.util.FluidStack;
 import sunsetsatellite.signalindustries.SIFluids;
+import sunsetsatellite.signalindustries.interfaces.ILockOriginItem;
 import sunsetsatellite.signalindustries.interfaces.ITiered;
 import sunsetsatellite.signalindustries.util.Tier;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class InventoryBackpack extends InventoryItemFluid {
+public class InventoryBackpack extends InventoryItemFluid implements ILockOriginItem {
     public InventoryBackpack(ItemStack container) {
         super(container);
         if (((ITiered) container.getItem()).getTier() == Tier.REINFORCED) {

@@ -12,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicSatellite;
 import sunsetsatellite.signalindustries.tiles.TileEntitySatellite;
+import turniplabs.halplibe.helper.EnvironmentHelper;
 
 public class ItemBlockSatellite extends ItemBlock<BlockLogicSatellite> {
 	public ItemBlockSatellite(@NotNull Block<BlockLogicSatellite> block) {
@@ -21,12 +22,14 @@ public class ItemBlockSatellite extends ItemBlock<BlockLogicSatellite> {
 	@Override
 	public boolean onUseOnBlock(@NotNull ItemStack selfStack, @NotNull World world, @Nullable Player player, @NotNull TilePosc blockPos, @NotNull Side side, double xHit, double yHit) {
 		boolean b = super.onUseOnBlock(selfStack, world, player, blockPos, side, xHit, yHit);
-		if (!world.canPlaceInsideBlock(blockPos)) {
-			blockPos = blockPos.add(side.direction(), new TilePos());
-		}
-		if(player != null){
-			if(world.getTileEntity(blockPos) instanceof TileEntitySatellite satellite){
-				satellite.setOwner(player);
+		if(!EnvironmentHelper.isMultiplayerClient() && b){
+			if (!world.canPlaceInsideBlock(blockPos)) {
+				blockPos = blockPos.add(side.direction(), new TilePos());
+			}
+			if(player != null){
+				if(world.getTileEntity(blockPos) instanceof TileEntitySatellite satellite){
+					satellite.setOwner(player);
+				}
 			}
 		}
 		return b;

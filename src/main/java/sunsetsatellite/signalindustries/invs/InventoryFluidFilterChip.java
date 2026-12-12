@@ -5,11 +5,12 @@ import net.minecraft.core.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.fluids.util.Fluid;
 import sunsetsatellite.catalyst.fluids.util.FluidStack;
+import sunsetsatellite.signalindustries.interfaces.ILockOriginItem;
 
 import java.util.ArrayList;
 
 
-public class InventoryFluidFilterChip extends InventoryItemFluid {
+public class InventoryFluidFilterChip extends InventoryItemFluid implements ILockOriginItem {
 
     public InventoryFluidFilterChip(ItemStack container) {
         super(container);

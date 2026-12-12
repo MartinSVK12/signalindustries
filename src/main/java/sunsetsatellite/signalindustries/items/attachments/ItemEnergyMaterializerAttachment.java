@@ -1,20 +1,19 @@
 package sunsetsatellite.signalindustries.items.attachments;
 
-import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.controller.PlayerController;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
-import net.minecraft.core.item.tool.*;
-import net.minecraft.core.net.command.TextFormatting;
-import net.minecraft.core.util.helper.Axis;
-import net.minecraft.core.util.phys.HitResult;
+import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.World;
+import net.minecraft.server.entity.player.PlayerServer;
+import net.minecraft.server.world.ServerPlayerController;
 import org.jspecify.annotations.Nullable;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 import sunsetsatellite.catalyst.Catalyst;
+import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.signalindustries.SIBlocks;
-import sunsetsatellite.signalindustries.SIItems;
 import sunsetsatellite.signalindustries.interfaces.IPowerSuit;
 import sunsetsatellite.signalindustries.invs.InventoryEnergyMaterializer;
 import sunsetsatellite.signalindustries.util.AttachmentPoint;
@@ -59,15 +58,20 @@ public class ItemEnergyMaterializerAttachment extends ItemTieredAttachment {
 	}
 
 	@Override
-	public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+	public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
 		ItemStack template = getItemFromSlot(0, stack);
 		int energy = signalumPowerSuit.getEnergy();
 		if(template != null){
 			if(template.itemID < 16384){
 				if(energy >= BLOCK_COST){
-					if(!EnvironmentHelper.isMultiplayerServer()){
-						placeSolidifiedEnergy(signalumPowerSuit, player, world);
+					if(position != null && side != null){
+						placeSolidifiedEnergy(signalumPowerSuit, player, world, position, side);
 					}
+					/*if(!EnvironmentHelper.isMultiplayerServer()){
+						placeSolidifiedEnergy(signalumPowerSuit, player, world);
+					} else {
+						((PlayerServer) player).playerController.useOrPlaceItemStackOnTile()
+					}*/
 				}
 			} else if(CONSTRUCTIBLE_ITEMS.keySet().stream().anyMatch(item -> item.isInstance(template.getItem()))){
 				if (!stack.getData().getBoolean("charging") && stack.getData().getByte("charge") < 100 && signalumPowerSuit.getEnergy() >= TOOL_COST) {
@@ -78,29 +82,25 @@ public class ItemEnergyMaterializerAttachment extends ItemTieredAttachment {
 		}
 	}
 
-	private static void placeSolidifiedEnergy(IPowerSuit signalumPowerSuit, Player player, World world) {
+	private static void placeSolidifiedEnergy(IPowerSuit signalumPowerSuit, Player player, World world, Vec3i position, Side side) {
 		ItemStack block = new ItemStack(SIBlocks.solidifiedEnergy);
-		Minecraft mc = Minecraft.getMinecraft();
-		HitResult hitResult = mc.objectMouseOver;
-		if (hitResult instanceof HitResult.Tile hitTile) {
-			double xPlaced;
-			double yPlaced = hitTile.location.y() - hitTile.tilePos.y();
-			if (hitTile.side.axis() == Axis.X) {
-				xPlaced = hitTile.location.x() - hitTile.tilePos.x();
-			} else if (hitTile.side.axis() == Axis.Z) {
-				xPlaced = hitTile.location.z() - hitTile.tilePos.z();
-			} else {
-				xPlaced = hitTile.location.x() - hitTile.tilePos.x();
-			}
-			if (mc.playerController != null && mc.playerController.useOrPlaceItemStackOnTile(player, world, block, hitTile.tilePos, hitTile.side, xPlaced, yPlaced)) {
+		if(EnvironmentHelper.isMultiplayerServer()) {
+			ServerPlayerController controller = ((PlayerServer) player).playerController;
+			if (controller != null && controller.useOrPlaceItemStackOnTile(player, world, block, position.x, position.y, position.z, side, 0, 0)) {
 				signalumPowerSuit.decrementEnergy(BLOCK_COST);
-				mc.playerController.swingItem(true);
+			}
+		} else {
+			PlayerController controller = Minecraft.getMinecraft().playerController;
+			if (controller != null && controller.useOrPlaceItemStackOnTile(player, world, block, position.tilePos(), side, 0, 0)) {
+				signalumPowerSuit.decrementEnergy(BLOCK_COST);
+				controller.swingItem(true);
 			}
 		}
+
 	}
 
 	@Override
-	public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+	public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @org.jetbrains.annotations.Nullable Vec3i position, @org.jetbrains.annotations.Nullable Side side) {
 		if (!world.isClientSide) {
 			if (!stack.getData().getBoolean("charging")) {
 				Catalyst.displayGui(player, new InventoryEnergyMaterializer(stack), player.inventory.getCurrentSlot(), true, key("gui/energy_materializer"));

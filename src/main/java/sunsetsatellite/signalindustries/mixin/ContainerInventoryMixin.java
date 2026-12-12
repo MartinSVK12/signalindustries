@@ -13,8 +13,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import sunsetsatellite.catalyst.fluids.impl.MenuFluid;
 import sunsetsatellite.signalindustries.gui.menus.MenuBackpack;
+import sunsetsatellite.signalindustries.interfaces.ILockOriginItem;
 import sunsetsatellite.signalindustries.invs.InventoryItemFluid;
 import sunsetsatellite.signalindustries.items.applications.ItemPortableWorkbench;
+import sunsetsatellite.signalindustries.powersuit.InventoryPowerSuit;
 
 @Mixin(
         value = ContainerInventory.class,
@@ -47,7 +49,7 @@ public class ContainerInventoryMixin {
     @Inject(method = "currentSlotLocked", at = @At("HEAD"), cancellable = true)
     public void currentSlotLocked(CallbackInfoReturnable<Boolean> cir) {
 		if(this.player.containerMenu instanceof MenuFluid menu){
-			if(menu.itemInventory instanceof InventoryItemFluid){
+			if(menu.itemInventory instanceof InventoryItemFluid && menu.itemInventory instanceof ILockOriginItem){
 				cir.setReturnValue(true);
 			}
 		}

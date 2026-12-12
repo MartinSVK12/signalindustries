@@ -21,9 +21,14 @@ public class ProjectileSatellite extends Projectile {
 		setSize(1,1);
 	}
 
+	public ProjectileSatellite(@NotNull World world, double x, double y, double z) {
+		super(world, x, y, z);
+		setHeadingPrecise(0,1,0,1);
+		setSize(1,1);
+	}
+
 	public ProjectileSatellite(@NotNull World world) {
 		super(world);
-		setHeadingPrecise(0,1,0,1);
 	}
 
 	@Override
@@ -39,6 +44,7 @@ public class ProjectileSatellite extends Projectile {
 	@Override
 	public void remove() {
 		super.remove();
+		if (this.world.isClientSide) return;
 		TilePos pos = new TilePos(x, y-1, z);
 		world.setBlockTypeNotify(pos, SIBlocks.reinforcedSatellite);
 		if (world.getTileEntity(pos) instanceof TileEntitySatellite satellite && ownerUUID != null) {

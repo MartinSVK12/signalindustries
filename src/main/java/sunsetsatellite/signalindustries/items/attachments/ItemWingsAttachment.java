@@ -1,15 +1,13 @@
 package sunsetsatellite.signalindustries.items.attachments;
 
-import net.minecraft.client.render.EntityRendererDispatcher;
-import net.minecraft.client.render.entity.EntityRenderer;
-import net.minecraft.client.render.renderer.GLRenderer;
-import net.minecraft.client.render.tessellator.Tessellator;
-import net.minecraft.core.entity.EntityDispatcher;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.World;
+import org.jetbrains.annotations.Nullable;
 import org.useless.dragonfly.data.entity.mojang.EntityGeometryMojangData;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
+import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.signalindustries.SIConfig;
 import sunsetsatellite.signalindustries.interfaces.IPowerSuit;
 import sunsetsatellite.signalindustries.util.AttachmentPoint;
@@ -35,7 +33,7 @@ public class ItemWingsAttachment extends ItemTieredAttachment {
     }
 
     @Override
-    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
 		int cost = SIConfig.config.getInt("Balance.wingsFlightCost");
         if (signalumPowerSuit.getEnergy() >= cost) {
             boolean state = stack.getData().getBoolean("active");
@@ -44,7 +42,7 @@ public class ItemWingsAttachment extends ItemTieredAttachment {
     }
 
     @Override
-    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
 
     }
 

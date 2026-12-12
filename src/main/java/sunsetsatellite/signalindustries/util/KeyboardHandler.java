@@ -46,9 +46,19 @@ public class KeyboardHandler {
                 if (attachmentKeybind.isPressed() && powerSuit != null && powerSuit.active && mc.currentWorld != null) {
                     debounce = 10;
                     if (mc.currentWorld.isClientSide) {
-                        NetworkHandler.sendToServer(new NetworkMessagePowerSuitAction(NetworkMessagePowerSuitAction.ACTIVATE_ATTACHMENT).setKeybind(attachmentKeybind.getId()).setShift(shift).setCtrl(control).setAlt(alt));
+						NetworkMessagePowerSuitAction msg = new NetworkMessagePowerSuitAction(NetworkMessagePowerSuitAction.ACTIVATE_ATTACHMENT).setKeybind(attachmentKeybind.getId()).setShift(shift).setCtrl(control).setAlt(alt);
+						if(mc.objectMouseOver instanceof HitResult.Tile hit){
+							msg.setPos(new Vec3i(hit.tilePos));
+							msg.setSide(hit.side);
+						}
+						NetworkHandler.sendToServer(msg);
                     } else {
-                        powerSuit.activateAttachment(attachmentKeybind.getId(), shift, alt, control);
+						if(mc.objectMouseOver instanceof HitResult.Tile hit){
+							powerSuit.activateAttachment(attachmentKeybind.getId(), shift, alt, control, new Vec3i(hit.tilePos), hit.side);
+						} else {
+							powerSuit.activateAttachment(attachmentKeybind.getId(), shift, alt, control, null, null);
+						}
+
                     }
                 }
             }

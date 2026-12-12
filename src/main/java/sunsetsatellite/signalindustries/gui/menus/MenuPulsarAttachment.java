@@ -12,6 +12,7 @@ import sunsetsatellite.catalyst.fluids.impl.MenuFluid;
 import sunsetsatellite.catalyst.fluids.util.FluidStack;
 import sunsetsatellite.signalindustries.interfaces.IPlayerPowerSuit;
 import sunsetsatellite.signalindustries.invs.InventoryPulsar;
+import sunsetsatellite.signalindustries.invs.InventoryPulsarAttachment;
 import sunsetsatellite.signalindustries.items.attachments.ItemPulsarAttachment;
 import sunsetsatellite.signalindustries.util.InventorySerializer;
 
@@ -21,7 +22,7 @@ public class MenuPulsarAttachment extends MenuFluid {
     public boolean isArmor;
 
     public MenuPulsarAttachment(ContainerInventory playerInv, int pulsarSlotIndex, boolean isArmor) {
-        super(new InventoryPulsar(isArmor ? ((IPlayerPowerSuit<?>) playerInv.player).getPowerSuit().getAttachmentClass(ItemPulsarAttachment.class) : playerInv.getItem(pulsarSlotIndex)));
+        super(new InventoryPulsarAttachment(isArmor ? ((IPlayerPowerSuit<?>) playerInv.player).getPowerSuit().getAttachmentClass(ItemPulsarAttachment.class) : playerInv.getItem(pulsarSlotIndex)));
 
         this.pulsarSlotIndex = pulsarSlotIndex;
         this.isArmor = isArmor;

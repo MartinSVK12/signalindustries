@@ -1310,7 +1310,8 @@ public class SIBlocks extends DataInitializer {
 				.withDefaultTexture("reinforced_external_io_blank")
 		);
 
-		reinforcedSatellite = customBlock(defaultBuilder(Tier.REINFORCED).setBlockItem((block -> new ItemBlockSatellite((Block<BlockLogicSatellite>) block))),
+		reinforcedSatellite = customBlock(defaultBuilder(Tier.REINFORCED)
+			.setBlockItem((block -> new ItemBlockSatellite((Block<BlockLogicSatellite>) block))),
 			"reinforced.satellite",
 			"reinforced_satellite",
 			"reinforcedSatellite",
@@ -1321,7 +1322,8 @@ public class SIBlocks extends DataInitializer {
 				.withDefaultTopTexture("reinforced_satellite_top")
 		);
 
-		reinforcedOrbitalTransceiver = customBlock(defaultBuilder(Tier.REINFORCED).setBlockItem((block -> new ItemBlockOrbitalTransceiver((Block<BlockLogicOrbitalTransceiver>) block))),
+		reinforcedOrbitalTransceiver = customBlock(defaultBuilder(Tier.REINFORCED)
+			.setBlockItem((block -> new ItemBlockOrbitalTransceiver((Block<BlockLogicOrbitalTransceiver>) block))),
 			"reinforced.orbitalTransceiver",
 			"reinforced_orbital_transceiver",
 			"reinforcedOrbitalTransceiver",

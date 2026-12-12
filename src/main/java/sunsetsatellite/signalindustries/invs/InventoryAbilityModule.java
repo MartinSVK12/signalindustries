@@ -4,11 +4,12 @@ package sunsetsatellite.signalindustries.invs;
 import net.minecraft.core.item.ItemStack;
 import org.jspecify.annotations.NonNull;
 import sunsetsatellite.catalyst.fluids.util.FluidStack;
+import sunsetsatellite.signalindustries.interfaces.ILockOriginItem;
 import sunsetsatellite.signalindustries.items.attachments.ItemAbilityModule;
 import sunsetsatellite.signalindustries.util.InventorySerializer;
 
 
-public class InventoryAbilityModule extends InventoryItemFluid {
+public class InventoryAbilityModule extends InventoryItemFluid implements ILockOriginItem {
 
     public InventoryAbilityModule(ItemStack armor) {
         super(armor);

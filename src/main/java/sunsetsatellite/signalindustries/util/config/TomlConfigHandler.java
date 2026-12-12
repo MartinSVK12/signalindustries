@@ -85,6 +85,14 @@ public class TomlConfigHandler {
 		}
     }
 
+	public int getIntOrDefault(String key, int defaultValue) {
+		try {
+			return this.config.get(key, Integer.class);
+		} catch (NullPointerException e) {
+			return defaultValue;
+		}
+	}
+
     public long getLong(String key) {
 		try {
 			return this.config.get(key, Long.class);

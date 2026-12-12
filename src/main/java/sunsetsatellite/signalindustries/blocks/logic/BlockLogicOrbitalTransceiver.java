@@ -22,12 +22,12 @@ public class BlockLogicOrbitalTransceiver extends BlockLogicMachine {
 
 	@Override
 	public void onRemoved(@NotNull World world, @NotNull TilePosc tilePos, int data) {
-		super.onRemoved(world, tilePos, data);
 		if(!EnvironmentHelper.isMultiplayerClient()) {
 			TileEntity tile = world.getTileEntity(tilePos);
 			if(tile instanceof TileEntityOrbitalTransceiver transceiver) {
 				if(transceiver.satellite != null) transceiver.satellite.disconnect(transceiver);
 			}
 		}
+		super.onRemoved(world, tilePos, data);
 	}
 }

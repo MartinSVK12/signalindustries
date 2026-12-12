@@ -2,9 +2,12 @@ package sunsetsatellite.signalindustries.items.attachments;
 
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.World;
+import org.jetbrains.annotations.Nullable;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 import sunsetsatellite.catalyst.Catalyst;
+import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.signalindustries.SIItems;
 import sunsetsatellite.signalindustries.interfaces.IPowerSuit;
 import sunsetsatellite.signalindustries.powersuit.SignalumPowerSuit;
@@ -20,7 +23,7 @@ public class ItemNVGAttachment extends ItemTieredAttachment {
     }
 
     @Override
-    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void activate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
         if (signalumPowerSuit.getEnergy() >= 1 && signalumPowerSuit.isActive() && signalumPowerSuit.hasAttachment(SIItems.nightVisionLens, Catalyst.listOf(SignalumPowerSuit.AttachmentLocation.HEAD_LENS))) {
             boolean state = stack.getData().getBoolean("active");
             stack.getData().putBoolean("active", !state);
@@ -28,7 +31,7 @@ public class ItemNVGAttachment extends ItemTieredAttachment {
     }
 
     @Override
-    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt) {
+    public void altActivate(ItemStack stack, IPowerSuit signalumPowerSuit, Player player, World world, boolean shift, boolean ctrl, boolean alt, @Nullable Vec3i position, @Nullable Side side) {
 
     }
 

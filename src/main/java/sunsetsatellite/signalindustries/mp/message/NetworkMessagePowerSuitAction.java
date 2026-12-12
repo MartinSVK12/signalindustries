@@ -2,6 +2,7 @@ package sunsetsatellite.signalindustries.mp.message;
 
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.entity.Entity;
+import net.minecraft.core.util.helper.Side;
 import org.jetbrains.annotations.NotNull;
 import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.signalindustries.interfaces.IPlayerPowerSuit;
@@ -17,6 +18,7 @@ public class NetworkMessagePowerSuitAction implements NetworkMessage {
 
     public int action = -1;
     public Vec3i pos = null;
+	public Side side = null;
     public Class<? extends Entity> entityClass = null;
     public String attachmentKeybind = "null";
     public boolean shift = false;
@@ -57,6 +59,11 @@ public class NetworkMessagePowerSuitAction implements NetworkMessage {
         return this;
     }
 
+	public NetworkMessagePowerSuitAction setSide(Side side) {
+		this.side = side;
+		return this;
+	}
+
     public NetworkMessagePowerSuitAction() {
 
     }
@@ -75,6 +82,8 @@ public class NetworkMessagePowerSuitAction implements NetworkMessage {
         }
         packet.writeString(entityClass == null ? "null" : entityClass.getName());
         packet.writeString(attachmentKeybind == null ? "null" : attachmentKeybind);
+		packet.writeBoolean(side != null);
+		if(side != null) packet.writeEnumConstant(side);
     }
 
     @Override
@@ -94,6 +103,10 @@ public class NetworkMessagePowerSuitAction implements NetworkMessage {
             }
         }
         this.attachmentKeybind = packet.readString();
+		boolean sideExists = packet.readBoolean();
+		if(sideExists) {
+			this.side = packet.readEnumConstant(Side.class);
+		}
     }
 
     @Override
@@ -122,7 +135,7 @@ public class NetworkMessagePowerSuitAction implements NetworkMessage {
                 case ACTIVATE_ATTACHMENT: {
                     //KeyBinding keyBinding = SignalIndustriesClient.attachmentKeybinds.get(attachmentKeybind);
                     //if(keyBinding != null){
-                    suit.activateAttachment(attachmentKeybind, shift, alt, ctrl);
+                    suit.activateAttachment(attachmentKeybind, shift, alt, ctrl, pos, side);
                     //}
                     break;
                 }

@@ -7,11 +7,14 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.enums.HumanArmorShape;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.net.command.TextFormatting;
+import net.minecraft.core.util.helper.Side;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import sunsetsatellite.catalyst.core.util.vector.Vec3i;
 import sunsetsatellite.signalindustries.SIItems;
 import sunsetsatellite.signalindustries.abilities.powersuit.SuitBaseAbility;
 import sunsetsatellite.signalindustries.abilities.powersuit.SuitBaseEffectAbility;
 import sunsetsatellite.signalindustries.interfaces.IApplicationItem;
-import sunsetsatellite.signalindustries.interfaces.IPlayerPowerSuit;
 import sunsetsatellite.signalindustries.interfaces.IPowerSuit;
 import sunsetsatellite.signalindustries.invs.InventoryAbilityModule;
 import sunsetsatellite.signalindustries.items.ItemSignalumPowerSuit;
@@ -506,7 +509,7 @@ public class SignalumPowerSuit implements IPowerSuit {
         }
     }
 
-    public void activateAttachment(String attachmentKeybind, boolean shift, boolean alt, boolean ctrl) {
+    public void activateAttachment(String attachmentKeybind, boolean shift, boolean alt, boolean ctrl, @Nullable Vec3i position, @Nullable Side side) {
         int slot = -1;
         InventoryPowerSuit inv = null;
         for (AttachmentLocation attachment : AttachmentLocation.values()) {
@@ -521,9 +524,9 @@ public class SignalumPowerSuit implements IPowerSuit {
             if (stack != null) {
                 ItemAttachment attachment = (ItemAttachment) stack.getItem();
                 if (alt) {
-                    attachment.altActivate(stack, this, player, player.world, shift, alt, ctrl);
+                    attachment.altActivate(stack, this, player, player.world, shift, alt, ctrl, position, side);
                 } else {
-                    attachment.activate(stack, this, player, player.world, shift, alt, ctrl);
+                    attachment.activate(stack, this, player, player.world, shift, alt, ctrl, position, side);
                 }
             }
         }
