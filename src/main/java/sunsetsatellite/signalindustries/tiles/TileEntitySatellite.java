@@ -70,39 +70,42 @@ public class TileEntitySatellite extends TileEntityTiered implements ITiedToOwne
 		connected.clear();
 	}
 
-	public boolean transmit(TileEntityOrbitalTransceiver source, ItemStack stack){
+	public boolean transmit(TileEntityOrbitalTransceiver source, ItemStack stack, List<Vec3i> checked){
+		checked.add(source.getPosition());
 		for (BlockInstance bi : connected.values()) {
 			if (bi.tile instanceof TileEntityOrbitalTransceiver transceiver) {
 				transceiver.receive(source, stack);
 				if(stack.stackSize <= 0) return true;
 			}
 		}
-		for (TileEntitySatellite s : findNearbySatellites()) {
-			if(s.transmit(source, stack)) return true;
+		for (TileEntitySatellite s : findNearbySatellites(checked)) {
+			if(s.transmit(source, stack, checked)) return true;
 		}
 		return false;
 	}
 
-	public boolean transmitFluid(TileEntityOrbitalTransceiver source, FluidStack stack){
+	public boolean transmitFluid(TileEntityOrbitalTransceiver source, FluidStack stack, List<Vec3i> checked){
+		checked.add(source.getPosition());
 		for (BlockInstance bi : connected.values()) {
 			if (bi.tile instanceof TileEntityOrbitalTransceiver transceiver) {
 				transceiver.receive(source, stack);
 				if(stack.amount <= 0) return true;
 			}
 		}
-		for (TileEntitySatellite s : findNearbySatellites()) {
-			if(s.transmitFluid(source, stack)) return true;
+		for (TileEntitySatellite s : findNearbySatellites(checked)) {
+			if(s.transmitFluid(source, stack, checked)) return true;
 		}
 		return false;
 	}
 
-	public List<TileEntitySatellite> findNearbySatellites(){
+	public List<TileEntitySatellite> findNearbySatellites(List<Vec3i> checked){
 		if(worldObj == null) return new ArrayList<>();
 		List<TileEntitySatellite> satellites = new ArrayList<>();
 		for (int i = -SATELLITE_RANGE / 2; i < SATELLITE_RANGE / 2; i++) {
 			for (int j = -SATELLITE_RANGE / 2; j < SATELLITE_RANGE / 2; j++) {
-				TileEntity tile = worldObj.getTileEntity(new TilePos(tilePos.x + i, worldObj.getHeightBlocks()-1, tilePos.z + j));
-				if(tile instanceof TileEntitySatellite newSatellite && newSatellite.activated){
+				Vec3i pos = new Vec3i(tilePos.x + i, worldObj.getHeightBlocks() - 1, tilePos.z + j);
+				TileEntity tile = worldObj.getTileEntity(pos.tilePos());
+				if(tile instanceof TileEntitySatellite newSatellite && newSatellite.activated && !checked.contains(pos)){
 					if(newSatellite != this) satellites.add(newSatellite);
 				}
 			}

@@ -32,6 +32,7 @@ import sunsetsatellite.signalindustries.items.ItemFluidFilterChip;
 import sunsetsatellite.signalindustries.tiles.base.TileEntityTieredContainer;
 import turniplabs.halplibe.helper.EnvironmentHelper;
 
+import java.util.ArrayList;
 import java.util.UUID;
 
 public class TileEntityOrbitalTransceiver extends TileEntityTieredContainer implements ITiedToOwner, IActiveForm, ISatelliteReceiver {
@@ -255,7 +256,7 @@ public class TileEntityOrbitalTransceiver extends TileEntityTieredContainer impl
 	public boolean transmit(Pair<Integer, ItemStack> stack){
 		if(stack == null) return false;
 		if(satellite != null) {
-			boolean success = satellite.transmit(this, stack.getRight());
+			boolean success = satellite.transmit(this, stack.getRight(), new ArrayList<>());
 			if(stack.getRight().stackSize <= 0){
 				((Container) attached).setItem(stack.getLeft(), null);
 			} else {
@@ -270,7 +271,7 @@ public class TileEntityOrbitalTransceiver extends TileEntityTieredContainer impl
 	public boolean transmitFluid(Pair<Integer, FluidStack> stack){
 		if(stack == null) return false;
 		if(satellite != null) {
-			boolean success = satellite.transmitFluid(this, stack.getRight());
+			boolean success = satellite.transmitFluid(this, stack.getRight(), new ArrayList<>());
 			if(stack.getRight().amount <= 0){
 				((IFluidInventory) attached).setFluidInSlot(stack.getLeft(), null);
 			} else {
