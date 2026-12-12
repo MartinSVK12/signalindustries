@@ -157,11 +157,12 @@ dependencies {
 	implementation(project(":catalyst-multipart"))
 	implementation(project(":catalyst-effects"))
 	implementation(project(":catalyst-screens"))
-	implementation(project(":tmb"))
-	//implementation(project(":bemi"))
+	//implementation(project(":tmb"))
+	implementation(project(":bemi"))
 	implementation(project(":btwaila"))
 	implementation(project(":retrostorage"))
 	implementation(project(":vintagequesting"))
+	//implementation(project(":kektech"))
 	//implementation("BTATweaker:btatweaker:1.1.1")
 	//compileOnly("org.luaj:luaj-jse:3.0.1")
 }
@@ -215,10 +216,6 @@ subprojects {
 println("@Mod Updates **Signal Industries updated to ${version}!**\n\n${Files.readString(project.projectDir.toPath().resolve("CHANGELOG.md"))}\n:modrinth:https://modrinth.com/mod/signal-industries/version/${version}\n:github:<https://github.com/MartinSVK12/signalindustries/releases/tag/${version}>")
 
 java {
-	toolchain {
-		languageVersion = javaVersion.map { JavaLanguageVersion.of(it) }
-		vendor = JvmVendorSpec.ADOPTIUM
-	}
 	sourceCompatibility = JavaVersion.toVersion(javaVersion.get())
 	targetCompatibility = JavaVersion.toVersion(javaVersion.get())
 	withSourcesJar()
@@ -247,10 +244,6 @@ tasks {
 		sourceCompatibility = javaVersion.get().toString()
 		targetCompatibility = javaVersion.get().toString()
 		if (javaVersion.get() > 8) options.release = javaVersion
-	}
-	named<UpdateDaemonJvm>("updateDaemonJvm") {
-		languageVersion = libs.versions.gradleJava.map { JavaLanguageVersion.of(it.toInt()) }
-		vendor = JvmVendorSpec.ADOPTIUM
 	}
 	withType<JavaExec>().configureEach { defaultCharacterEncoding = "UTF-8" }
 	withType<Javadoc>().configureEach { options.encoding = "UTF-8" }
@@ -304,7 +297,7 @@ if (modrinthToken.isPresent) {
 		dependencies { // A special DSL for creating dependencies
 			required.version("halplibe", libs.versions.halplibe.get())
 			required.version("catalyst", catalystVersion)
-			optional.project("tmb")
+			optional.project("bemi")
 			optional.project("btwaila")
 		}
 	}

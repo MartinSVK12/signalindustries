@@ -44,8 +44,8 @@
 		"btwaila": [
 			"sunsetsatellite.signalindustries.api.impl.btwaila.BTWailaSIPlugin"
 		],
-		"gatherTMBPlugins": [
-			"sunsetsatellite.signalindustries.api.impl.tmb.TMBSIPlugin"
+		"emi": [
+			"sunsetsatellite.signalindustries.api.impl.bemi.bEMISIPlugin"
 		],
 		"vintagequesting": [
 			"sunsetsatellite.signalindustries.api.impl.vintagequesting.VintageQuestingSIPlugin"
@@ -68,6 +68,6 @@
   "suggests": {
     "vintage-questing": "*",
     "btwaila": "*",
-    "tmb": "*"
+    "bemi": "*"
   }
 }
