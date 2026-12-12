@@ -185,6 +185,8 @@ public class SIBlocks extends DataInitializer {
 	public static Block<? extends BlockLogic> reinforcedThermalChamber;*/
 	public static Block<? extends BlockLogic> basicHeatPump;
 
+	public static Block<? extends BlockLogic> basicDyer;
+
 	public static Block<? extends BlockLogic> prototypeInserter;
 	public static Block<? extends BlockLogic> basicInserter;
 
@@ -1231,6 +1233,19 @@ public class SIBlocks extends DataInitializer {
 				.withDefaultTopTexture("basic_heat_pump_top_inactive")
 				.withActiveNorthTexture("basic_heat_pump_melting_active_side")
 				.withActiveTopTexture("basic_heat_pump_top_melting_active")
+		);
+
+		basicDyer = customBlock(defaultBuilder(Tier.BASIC),
+			"basic.dyer",
+			"basicDyer",
+			"basicDyer",
+			3,
+			(block) -> new BlockLogicMachine(block, Materials.METAL, Tier.BASIC, TileEntityDyer::new, "dyer"),
+			new MachineTextures(Tier.BASIC)
+				.withDefaultNorthTexture("basic_dyer_front_inactive")
+				.withDefaultTopTexture("basic_dyer_top")
+				.withActiveNorthTexture("basic_dyer_front_active")
+				.withActiveTopTexture("basic_dyer_top")
 		);
 
 		prototypeInserter = customBlock(defaultBuilder(Tier.PROTOTYPE),

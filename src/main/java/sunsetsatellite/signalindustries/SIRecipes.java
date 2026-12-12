@@ -61,6 +61,7 @@ public class SIRecipes {
     public static RecipeGroupSI<RecipeEntryMachineMultiOutput> BONSAI_POT;
     public static RecipeGroupSI<RecipeEntryMachineMultiOutput> HEAT_PUMP;
 	public static RecipeGroupSI<RecipeEntryMachine> PROPERTY_INSCRIBER;
+	public static RecipeGroupSI<RecipeEntryMachine> DYER;
     //public static RecipeGroupSI<RecipeEntryMachineMultiOutput> THERMAL_CHAMBER;
 
     public void onRecipesReady() {
@@ -111,6 +112,7 @@ public class SIRecipes {
         //SIGNAL_INDUSTRIES.register("thermal_chamber", THERMAL_CHAMBER);
         SIGNAL_INDUSTRIES.register("heat_pump", HEAT_PUMP);
 		SIGNAL_INDUSTRIES.register("property_inscriber", PROPERTY_INSCRIBER);
+		SIGNAL_INDUSTRIES.register("dyer", DYER);
         Registries.RECIPES.register("signalindustries", SIGNAL_INDUSTRIES);
     }
 
@@ -142,6 +144,7 @@ public class SIRecipes {
         BONSAI_POT = new RecipeGroupSI<>(new RecipeSymbol(Arrays.asList(new ItemStack(SIBlocks.basicBonsai), new ItemStack(SIBlocks.reinforcedBonsai))));
         HEAT_PUMP = new RecipeGroupSI<>(new RecipeSymbol(Arrays.asList(new ItemStack(SIBlocks.basicHeatPump))));
 		PROPERTY_INSCRIBER = new RecipeGroupSI<>(new RecipeSymbol(Arrays.asList(new ItemStack(SIBlocks.propertyInscriber))));
+		DYER = new RecipeGroupSI<>(new RecipeSymbol(Arrays.asList(new ItemStack(SIBlocks.basicDyer))));
         //THERMAL_CHAMBER = new RecipeGroupSI<>(new RecipeSymbol(Arrays.asList(new ItemStack(SIBlocks.basicThermalChamber))));
     }
 
@@ -149,6 +152,7 @@ public class SIRecipes {
         new InductionSmelterRecipes().addRecipes(SIRecipes.INDUCTION_SMELTER);
 		new InductionSmelterRecipes().addRecipesBlast(SIRecipes.INDUCTION_SMELTER_BLAST);
         new SITrommelRecipes().addRecipes(SIRecipes.TROMMEL);
+		new DyerRecipes().addRecipes(SIRecipes.DYER);
     }
 
     public void load() {

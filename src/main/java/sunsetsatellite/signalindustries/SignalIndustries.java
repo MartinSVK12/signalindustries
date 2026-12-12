@@ -164,6 +164,7 @@ public class SignalIndustries implements ModInitializer {
 		TileEntityDispatcher.addMapping(TileEntityOrbitalTransceiver.class, id("orbital_transceiver"));
 		TileEntityDispatcher.addMapping(TileEntityHolographicProjector.class, id("holographic_projector"));
 		TileEntityDispatcher.addMapping(TileEntityRecipeMaker.class, id("recipe_maker"));
+		TileEntityDispatcher.addMapping(TileEntityDyer.class, id("dyer"));
 
 		LOGGER.info("Registering entities...");
 		EntityDispatcher.getInstance().addMapping(ProjectileCrystal.class, id("volatile_crystal"), ProjectileCrystal::new, "entity.signalindustries.volatileCrystal");

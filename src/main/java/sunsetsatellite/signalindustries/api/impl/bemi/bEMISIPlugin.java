@@ -51,6 +51,7 @@ public class bEMISIPlugin implements EmiPlugin {
 	public static final SIRecipeCategory W_CRUSHER = new SIRecipeCategory("wakingCrusher", EmiStack.of(SIBlocks.wakingCrusher));
 	public static final SIRecipeCategory W_PLATE_FORMER = new SIRecipeCategory("wakingPlateFormer", EmiStack.of(SIBlocks.wakingPlateFormer));
 	public static final SIRecipeCategory W_INFUSER = new SIRecipeCategory("wakingInfuser", EmiStack.of(SIBlocks.wakingInfuser));
+	public static final SIRecipeCategory DYER = new SIRecipeCategory("dyer", EmiStack.of(SIBlocks.basicDyer));
 
 
 	@Override
@@ -160,6 +161,11 @@ public class bEMISIPlugin implements EmiPlugin {
 			()->SIRecipes.WAKING_CRUSHER.getAllRecipes().stream().map(WakingCrusherEmiRecipe::new).toList(),
 			List.of(
 				EmiStack.of(SIBlocks.wakingCrusher)
+			));
+		registerRecipes(registry, DYER,
+			()->SIRecipes.DYER.getAllRecipes().stream().map(DyerEmiRecipe::new).toList(),
+			List.of(
+				EmiStack.of(SIBlocks.basicDyer)
 			));
 
 		registry.addWorkstation(VanillaPlugin.SMELTING, EmiStack.of(SIBlocks.basicInductionSmelter));

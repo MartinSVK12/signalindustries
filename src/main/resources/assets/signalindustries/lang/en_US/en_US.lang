@@ -701,10 +701,12 @@ tile.signalindustries.basic.stoneworks.desc=Mixes water and lava in various quan
 tile.signalindustries.reinforced.stoneworks.name=Reinforced Stoneworks
 tile.signalindustries.reinforced.stoneworks.desc=Mixes water and lava in various quantities creating various types of rocks.
 
-tile.signalindustries.basic.thermalChamber.name=Basic Thermal Chamber
-tile.signalindustries.basic.thermalChamber.desc=Melts or freezes materials put inside.
-tile.signalindustries.reinforced.thermalChamber.name=Reinforced Thermal Chamber
-tile.signalindustries.reinforced.thermalChamber.desc=Melts or freezes more materials put inside.
+tile.signalindustries.basic.dyer.name=Basic Dyer
+tile.signalindustries.basic.dyer.desc=Dyes blocks with the provided dye automatically.
+tile.signalindustries.reinforced.dyer.name=Reinforced Color Applier
+tile.signalindustries.reinforced.dyer.desc=Dyes blocks with the provided dye automatically.
+tile.signalindustries.awakened.dyer.name=Awakened Dyeing Factory Controller
+tile.signalindustries.awakened.dyer.desc=Dyes blocks with the provided dye automatically.
 
 tile.signalindustries.basic.heatPump.name=Basic Heat Pump
 tile.signalindustries.basic.heatPump.desc=Melts or freezes surrounding blocks.
@@ -1442,6 +1444,7 @@ container.signalindustries.projector.name=Holographic Projector
 container.signalindustries.itemFilterChip.name=Item Filter Chip
 container.signalindustries.fluidFilterChip.name=Fluid Filter Chip
 container.signalindustries.recipeMaker.name=Recipe Maker
+container.signalindustries.dyer.name=Dyer
 
 entity.signalindustries.volatileCrystal=Volatile Crystal
 entity.signalindustries.fallingMeteor=Falling Meteor

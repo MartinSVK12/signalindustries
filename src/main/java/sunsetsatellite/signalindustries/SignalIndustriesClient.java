@@ -136,6 +136,7 @@ public class SignalIndustriesClient implements ClientModInitializer {
 		Catalyst.GUIS.register(key("gui/orbital_transceiver"), new TileGuiEntry<>(TileEntityOrbitalTransceiver.class, MenuOrbitalTransceiver.class, ScreenOrbitalTransceiver::new));
 		Catalyst.GUIS.register(key("gui/holographic_projector"), new TileGuiEntry<>(TileEntityHolographicProjector.class, MenuHolographicProjector.class, ScreenHolographicProjector::new));
 		Catalyst.GUIS.register(key("gui/recipe_maker"), new TileGuiEntry<>(TileEntityRecipeMaker.class, MenuRecipeMaker.class, ScreenRecipeMaker::new));
+		Catalyst.GUIS.register(key("gui/dyer"), new TileGuiEntry<>(TileEntityDyer.class, MenuMachine.class, ScreenDoubleMachine::new));
 
 		Catalyst.GUIS.register(key("gui/restrict_item_conduit"), new TileGuiEntry<>(TileEntityItemConduit.class, null, ScreenRestrictPipeConfig::new));
 		Catalyst.GUIS.register(key("gui/sensor_item_conduit"), new TileGuiEntry<>(TileEntityItemConduit.class, MenuSensorPipe.class, ScreenSensorPipeConfig::new));
