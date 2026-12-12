@@ -12,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicHolographicProjector;
 import sunsetsatellite.signalindustries.blocks.logic.BlockLogicOrbitalTransceiver;
+import sunsetsatellite.signalindustries.tiles.TileEntityHolographicProjector;
 import sunsetsatellite.signalindustries.tiles.TileEntityOrbitalTransceiver;
 
 public class ItemBlockHolographicProjector extends ItemBlock<BlockLogicHolographicProjector> {
@@ -26,8 +27,8 @@ public class ItemBlockHolographicProjector extends ItemBlock<BlockLogicHolograph
 			blockPos = blockPos.add(side.direction(), new TilePos());
 		}
 		if(player != null){
-			if(world.getTileEntity(blockPos) instanceof TileEntityOrbitalTransceiver transceiver){
-				transceiver.setOwner(player);
+			if(world.getTileEntity(blockPos) instanceof TileEntityHolographicProjector projector){
+				projector.setOwner(player);
 			}
 		}
 		return b;

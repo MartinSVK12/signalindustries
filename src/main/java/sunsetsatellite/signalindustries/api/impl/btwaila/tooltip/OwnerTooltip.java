@@ -1,6 +1,7 @@
 package sunsetsatellite.signalindustries.api.impl.btwaila.tooltip;
 
 import sunsetsatellite.signalindustries.interfaces.ITiedToOwner;
+import sunsetsatellite.signalindustries.tiles.TileEntityHolographicProjector;
 import sunsetsatellite.signalindustries.tiles.TileEntityOrbitalTransceiver;
 import sunsetsatellite.signalindustries.tiles.TileEntitySatellite;
 import toufoumaster.btwaila.gui.components.AdvancedInfoComponent;
@@ -15,6 +16,7 @@ public class OwnerTooltip extends SIBaseTooltip<ITiedToOwner> {
 	public void initTooltip() {
 		addClass(TileEntitySatellite.class);
 		addClass(TileEntityOrbitalTransceiver.class);
+		addClass(TileEntityHolographicProjector.class);
 	}
 
 	@Override

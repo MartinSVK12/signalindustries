@@ -13,6 +13,11 @@ import sunsetsatellite.signalindustries.SIItems;
 import sunsetsatellite.signalindustries.tiles.TileEntityHolographicProjector;
 import sunsetsatellite.signalindustries.util.FakeItemElement;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 public class RenderProjector extends RenderSI<TileEntityHolographicProjector>{
 
 	private final FakeItemElement itemRenderer = new FakeItemElement(Minecraft.getMinecraft());
@@ -43,18 +48,26 @@ public class RenderProjector extends RenderSI<TileEntityHolographicProjector>{
 
 		ItemStack stack = projector.getItem(0);
 
-		String s = projector.text;
+		List<String> strs = new ArrayList<>(Arrays.stream(projector.text.split("\\\\n", 0)).toList());
+		Collections.reverse(strs);
 		int color = projector.color;
 
 		float textScale = 0.016666668F * scale;
-		int textWidth = getFont().stringWidth(s);
 
 		GLRenderer.pushFrame();
 		GLRenderer.modelM4f().translate(0.0F, 0.50F, 0.0F);
 		GLRenderer.modelM4f().scale(textScale, -textScale, textScale);
 
 		GLRenderer.modelM4f().rotateXYZ((float) Math.toRadians(projector.rotation.x), (float) Math.toRadians(projector.rotation.y), (float) Math.toRadians(projector.rotation.z));
-		gui.drawStringShadow(getFont(), s, -textWidth / 2, -5, color);
+
+		int tY = -5;
+		for (String s : strs) {
+			int textWidth = getFont().stringWidth(s);
+			getFont().render(s, -textWidth / 2, tY).setZ(0).setColor(color).setShadow().call();
+			//gui.drawStringConstrained(getFont(), s, -textWidth / 2, tY, color);
+			tY -= getFont().getFont().fontHeight();
+		}
+
 		//GLRenderer.modelM4f().rotateXYZ((float) Math.toRadians(projector.rotation.x), (float) ((float) Math.toRadians(projector.rotation.y)+Math.toRadians(180)), (float) Math.toRadians(projector.rotation.z));
 		//gui.drawStringShadow(getFont(), s, -textWidth / 2, -5, color);
 

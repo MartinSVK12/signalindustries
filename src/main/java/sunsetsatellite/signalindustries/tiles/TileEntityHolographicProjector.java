@@ -16,7 +16,7 @@ import java.util.UUID;
 public class TileEntityHolographicProjector extends TileEntityTieredContainer implements ITiedToOwner {
 
 	public UUID owner;
-	public String text = "12/12/26";
+	public String text = "Hello, world!";
 	public int color = 0xFF0000;
 	public Vec3f rotation = new Vec3f();
 
