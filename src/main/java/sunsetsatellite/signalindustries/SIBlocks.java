@@ -1237,7 +1237,7 @@ public class SIBlocks extends DataInitializer {
 
 		basicDyer = customBlock(defaultBuilder(Tier.BASIC),
 			"basic.dyer",
-			"basicDyer",
+			"basic_dyer",
 			"basicDyer",
 			3,
 			(block) -> new BlockLogicMachine(block, Materials.METAL, Tier.BASIC, TileEntityDyer::new, "dyer"),

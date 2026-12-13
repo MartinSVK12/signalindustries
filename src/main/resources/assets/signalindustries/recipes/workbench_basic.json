@@ -2414,5 +2414,80 @@
       "meta": 0
     },
     "consumeContainers": false
+  },
+  {
+    "name": "minecraft:workbench/basic_dyer",
+    "type": "minecraft:crafting/shaped",
+    "pattern": [
+      "123",
+      "456",
+      "789"
+    ],
+    "symbols": [
+      {
+        "symbol": "1",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 15
+        }
+      },
+      {
+        "symbol": "2",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 11
+        }
+      },
+      {
+        "symbol": "3",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 6
+        }
+      },
+      {
+        "symbol": "4",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 1
+        }
+      },
+      {
+        "symbol": "5",
+        "stack": {
+          "id": "signalindustries:block/basic_machine_block"
+        }
+      },
+      {
+        "symbol": "6",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 13
+        }
+      },
+      {
+        "symbol": "7",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 2
+        }
+      },
+      {
+        "symbol": "8",
+        "stack": {
+          "id": "minecraft:item/dye",
+          "meta": 4
+        }
+      },
+      {
+        "symbol": "9",
+        "stack": {
+          "id": "minecraft:item/dye"
+        }
+      }
+    ],
+    "result": {
+      "id": "signalindustries:block/basic_dyer"
+    }
   }
 ]
