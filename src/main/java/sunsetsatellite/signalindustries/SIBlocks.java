@@ -189,6 +189,7 @@ public class SIBlocks extends DataInitializer {
 
 	public static Block<? extends BlockLogic> prototypeInserter;
 	public static Block<? extends BlockLogic> basicInserter;
+	public static Block<? extends BlockLogic> reinforcedInserter;
 
 	public static Block<? extends BlockLogic> prototypeFilter;
 
@@ -1274,6 +1275,20 @@ public class SIBlocks extends DataInitializer {
 			new VerticalMachineTextures(Tier.BASIC)
 				.withVerticalDefaultTopTexture("basic_inserter_input")
 				.withVerticalDefaultBottomTexture("basic_inserter_output")
+		).withTags(ITEM_CONDUITS_CONNECT);
+
+		reinforcedInserter = customBlock(defaultBuilder(Tier.REINFORCED),
+			"reinforced.inserter",
+			"reinforced_inserter",
+			"reinforcedInserter",
+			3,
+			(block) -> new BlockLogicMachine(block, Materials.METAL, Tier.REINFORCED, TileEntityInserter::new, null).setVertical(),
+			new MachineTextures(Tier.REINFORCED)
+				.withDefaultNorthTexture("reinforced_inserter_input")
+				.withDefaultSouthTexture("reinforced_inserter_output"),
+			new VerticalMachineTextures(Tier.REINFORCED)
+				.withVerticalDefaultTopTexture("reinforced_inserter_input")
+				.withVerticalDefaultBottomTexture("reinforced_inserter_output")
 		).withTags(ITEM_CONDUITS_CONNECT);
 
 		prototypeFilter = customBlock(defaultBuilder(Tier.PROTOTYPE),

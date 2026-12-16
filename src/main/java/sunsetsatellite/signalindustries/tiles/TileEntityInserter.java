@@ -17,7 +17,9 @@ import sunsetsatellite.catalyst.core.util.Direction;
 import sunsetsatellite.catalyst.core.util.TickTimer;
 import sunsetsatellite.catalyst.core.util.io.InventoryWrapper;
 import sunsetsatellite.catalyst.core.util.vector.Vec3f;
+import sunsetsatellite.signalindustries.covers.DilithiumLensCover;
 import sunsetsatellite.signalindustries.interfaces.IBoostable;
+import sunsetsatellite.signalindustries.interfaces.IBooster;
 import sunsetsatellite.signalindustries.interfaces.ITiered;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityItemConduit;
 import sunsetsatellite.signalindustries.tiles.machines.TileEntityBooster;
@@ -33,6 +35,7 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
     public Direction input = Direction.Z_NEG;
     public Direction output = Direction.Z_POS;
     public float speedMultiplier = 1;
+	public float baseSpeedMultiplier = 1;
     private Tier tier = Tier.PROTOTYPE;
 
     @Override
@@ -41,6 +44,9 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
 		if(worldObj == null) return;
         workTimer.tick();
         workTimer.max = (int) (MAX_WORK_TICKS / speedMultiplier + (tier.ordinal() + 1));
+		if(tier == Tier.REINFORCED){
+			workTimer.max = 5;
+		}
         input = Direction.getDirectionFromSide(worldObj.getBlockData(tilePos));
         output = input.getOpposite();
         Block<?> block = getBlock();
@@ -64,25 +70,41 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
 	}
 
 	public void applyModifiers() {
-        speedMultiplier = 1;
-        for (Direction dir : Direction.values()) {
-            TileEntity tile = dir.getTileEntity(worldObj, this);
-            if (tile instanceof TileEntityBooster) {
-                if (((TileEntityBooster) tile).isBurning()) {
-                    int meta = tile.getBlockMeta();
-                    if (Direction.getDirectionFromSide(meta).getOpposite() == dir) {
-                        if (((TileEntityBooster) tile).tier == Tier.BASIC) {
-                            speedMultiplier = 1.5f;
-                        } else if (((TileEntityBooster) tile).tier == Tier.REINFORCED) {
-                            speedMultiplier = 2;
-                        } else if (((TileEntityBooster) tile).tier == Tier.AWAKENED) {
-                            speedMultiplier = 3;
-                        }
-                    }
-                }
-            }
-        }
-    }
+		speedMultiplier = baseSpeedMultiplier;
+		for (Direction dir : Direction.values()) {
+			TileEntity tile = dir.getTileEntity(worldObj, this);
+			if (tile instanceof IBooster booster) {
+				if (booster.isBurning()) {
+					int meta = tile.getBlockMeta();
+					Direction side = Direction.getDirectionFromSide(meta);
+					if (side.getOpposite() == dir) {
+						if (booster.getTier() == Tier.BASIC) {
+							speedMultiplier = baseSpeedMultiplier * 1.5f;
+							//yield = 1.05f;
+							if (booster.hasCover(side, DilithiumLensCover.class)) {
+								speedMultiplier = baseSpeedMultiplier * 1.75f;
+								//yield = 1.15f;
+							}
+						} else if (booster.getTier() == Tier.REINFORCED) {
+							speedMultiplier = baseSpeedMultiplier * 2;
+							//yield = 1.25f;
+							if (booster.hasCover(side, DilithiumLensCover.class)) {
+								speedMultiplier = baseSpeedMultiplier * 2.5f;
+								//yield = 1.35f;
+							}
+						} else if (booster.getTier() == Tier.AWAKENED) {
+							speedMultiplier = baseSpeedMultiplier * 3;
+							//yield = 2f;
+							if (booster.hasCover(side, DilithiumLensCover.class)) {
+								speedMultiplier = baseSpeedMultiplier * 4f;
+								//yield = 2.1f;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 
     public void work() {
         TileEntity inv = input.getTileEntity(worldObj, this);
@@ -104,6 +126,9 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
                     return;
                 }
                 int maxSplit = (int) Math.min(64, (4 * speedMultiplier) * (tier.ordinal() + 1));
+				if(tier == Tier.REINFORCED){
+					maxSplit = 64;
+				}
                 ItemStack stack = ((Container) inv).getItem(slot);
                 if (stack == null) return;
                 InventoryWrapper wrapper = new InventoryWrapper((Container) inv);
@@ -122,6 +147,9 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
             } else {
                 TileEntityStorageContainer container = (TileEntityStorageContainer) inv;
                 int maxSplit = (int) Math.min(64, (4 * speedMultiplier) * (tier.ordinal() + 1));
+				if(tier == Tier.REINFORCED){
+					maxSplit = 64;
+				}
                 ItemStack stack = container.extractStack(maxSplit);
                 if (stack != null) {
                     boolean success = ((TileEntityItemConduit) pipe).addItem(stack, output.getOpposite());
@@ -137,6 +165,9 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
 			if(item == null || item.item == null) return;
             ItemStack split;
             int maxSplit = (int) Math.min(64, (4 * speedMultiplier) * (tier.ordinal() + 1));
+			if(tier == Tier.REINFORCED){
+				maxSplit = 64;
+			}
             if (item.item.stackSize >= maxSplit) {
                 split = item.item.splitStack(maxSplit);
             } else {

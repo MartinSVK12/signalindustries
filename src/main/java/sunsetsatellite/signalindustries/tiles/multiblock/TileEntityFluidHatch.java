@@ -26,8 +26,10 @@ public class TileEntityFluidHatch extends TileEntityTieredContainer implements I
         super.init(block);
         if (tier == Tier.PROTOTYPE) {
             fluidCapacity[0] = 8000;
+			transferSpeed = 20;
         } else {
             fluidCapacity[0] = (int) Math.pow(2, tier.ordinal()) * 16000;
+			transferSpeed = (int) Math.pow(10,tier.ordinal()+1);
         }
     }
 

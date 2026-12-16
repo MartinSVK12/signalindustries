@@ -160,6 +160,23 @@ public class BlockLogicMachineBase extends BlockLogicTiered implements ISideInte
 				for (Object con : connectionsTag.getValues()) {
 					fluidIO.setFluidIOForSide(Direction.values()[Integer.parseInt(((IntTag) con).getTagName())], Connection.values()[((IntTag) con).getValue()]);
 				}
+
+				CompoundTag activeFluidSlotsTag = fluidIoTag.getCompound("fluidActiveSlots");
+				for (Object con : activeFluidSlotsTag.getValues()) {
+					fluidIO.setActiveFluidSlotForSide(Direction.values()[Integer.parseInt(((IntTag) con).getTagName())], ((IntTag) con).getValue());
+				}
+			}
+			if (tile instanceof IItemIO itemIO) {
+				CompoundTag itemIoTag = copyPaste.getCompound("Item");
+				CompoundTag connectionsTag = itemIoTag.getCompound("itemConnections");
+				for (Object con : connectionsTag.getValues()) {
+					itemIO.setItemIOForSide(Direction.values()[Integer.parseInt(((IntTag) con).getTagName())], Connection.values()[((IntTag) con).getValue()]);
+				}
+
+				CompoundTag activeItemSlotsTag = itemIoTag.getCompound("itemActiveSlots");
+				for (Object con : activeItemSlotsTag.getValues()) {
+					itemIO.setActiveItemSlotForSide(Direction.values()[Integer.parseInt(((IntTag) con).getTagName())], ((IntTag) con).getValue());
+				}
 			}
 			player.sendStatusMessage(I18n.getInstance().translateKey("event.signalindustries.pasted"));
 		} else {
@@ -167,11 +184,27 @@ public class BlockLogicMachineBase extends BlockLogicTiered implements ISideInte
 			if(tile instanceof IFluidIO fluidIO){
 				CompoundTag fluidIoTag = new CompoundTag();
 				CompoundTag connectionsTag = new CompoundTag();
+				CompoundTag activeFluidSlotsTag = new CompoundTag();
 				for (Direction dir : Direction.values()) {
 					connectionsTag.putInt(String.valueOf(dir.ordinal()), fluidIO.getFluidIOForSide(dir).ordinal());
+					activeFluidSlotsTag.putInt(String.valueOf(dir.ordinal()), fluidIO.getActiveFluidSlotForSide(dir));
 				}
 				fluidIoTag.putCompound("fluidConnections", connectionsTag);
+				fluidIoTag.putCompound("fluidActiveSlots", activeFluidSlotsTag);
 				copyPaste.put("Fluid", fluidIoTag);
+			}
+			if (tile instanceof IItemIO itemIO) {
+				CompoundTag itemIoTag = new CompoundTag();
+				CompoundTag itemConnectionsTag = new CompoundTag();
+				CompoundTag activeItemSlotsTag = new CompoundTag();
+				for (Direction dir : Direction.values()) {
+					itemConnectionsTag.putInt(String.valueOf(dir.ordinal()), itemIO.getItemIOForSide(dir).ordinal());
+					activeItemSlotsTag.putInt(String.valueOf(dir.ordinal()), itemIO.getActiveItemSlotForSide(dir));
+				}
+				itemIoTag.putCompound("itemConnections", itemConnectionsTag);
+				itemIoTag.putCompound("itemActiveSlots", activeItemSlotsTag);
+
+				copyPaste.put("Item", itemIoTag);
 			}
 			tablet.getData().put("CopyPaste", copyPaste);
 			player.sendStatusMessage(I18n.getInstance().translateKey("event.signalindustries.copied"));

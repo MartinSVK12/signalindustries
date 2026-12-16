@@ -255,6 +255,8 @@ tile.signalindustries.prototype.inserter.name=Prototype Inserter
 tile.signalindustries.prototype.inserter.desc=Picks up items from the ground or from a connected inventory and inserts them into item conduits.
 tile.signalindustries.basic.inserter.name=Basic Inserter
 tile.signalindustries.basic.inserter.desc=Picks up more items from the ground or from a connected inventory faster and inserts them into item conduits.
+tile.signalindustries.reinforced.inserter.name=Reinforced Inserter
+tile.signalindustries.reinforced.inserter.desc=Picks up whole stacks from the ground or from a connected inventory almost instantly and inserts them into item conduits.
 
 tile.signalindustries.prototype.filter.name=Prototype Filter
 tile.signalindustries.prototype.filter.desc=Sorts items that pass through it into colored outputs.

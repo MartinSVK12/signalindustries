@@ -78,29 +78,29 @@ public abstract class TileEntityTieredMachineBase extends TileEntityTieredContai
         yield = 1;
         for (Direction dir : Direction.values()) {
             TileEntity tile = dir.getTileEntity(worldObj, this);
-            if (tile instanceof IBooster && this instanceof IBoostable) {
-                if (((IBooster) tile).isBurning()) {
+            if (tile instanceof IBooster booster && this instanceof IBoostable) {
+                if (booster.isBurning()) {
                     int meta = tile.getBlockMeta();
                     Direction side = Direction.getDirectionFromSide(meta);
                     if (side.getOpposite() == dir) {
-                        if (((IBooster) tile).getTier() == Tier.BASIC) {
+                        if (booster.getTier() == Tier.BASIC) {
                             speedMultiplier = baseSpeedMultiplier * 1.5f;
                             //yield = 1.05f;
-                            if (((IBooster) tile).hasCover(side, DilithiumLensCover.class)) {
+                            if (booster.hasCover(side, DilithiumLensCover.class)) {
                                 speedMultiplier = baseSpeedMultiplier * 1.75f;
                                 //yield = 1.15f;
                             }
-                        } else if (((IBooster) tile).getTier() == Tier.REINFORCED) {
+                        } else if (booster.getTier() == Tier.REINFORCED) {
                             speedMultiplier = baseSpeedMultiplier * 2;
                             //yield = 1.25f;
-                            if (((IBooster) tile).hasCover(side, DilithiumLensCover.class)) {
+                            if (booster.hasCover(side, DilithiumLensCover.class)) {
                                 speedMultiplier = baseSpeedMultiplier * 2.5f;
                                 //yield = 1.35f;
                             }
-                        } else if (((IBooster) tile).getTier() == Tier.AWAKENED) {
+                        } else if (booster.getTier() == Tier.AWAKENED) {
                             speedMultiplier = baseSpeedMultiplier * 3;
                             //yield = 2f;
-                            if (((IBooster) tile).hasCover(side, DilithiumLensCover.class)) {
+                            if (booster.hasCover(side, DilithiumLensCover.class)) {
                                 speedMultiplier = baseSpeedMultiplier * 4f;
                                 //yield = 2.1f;
                             }
