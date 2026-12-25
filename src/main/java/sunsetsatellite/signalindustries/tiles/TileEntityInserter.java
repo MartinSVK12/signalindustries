@@ -6,6 +6,7 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.entity.EntityItem;
+import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.core.util.phys.AABB;
@@ -21,6 +22,8 @@ import sunsetsatellite.signalindustries.covers.DilithiumLensCover;
 import sunsetsatellite.signalindustries.interfaces.IBoostable;
 import sunsetsatellite.signalindustries.interfaces.IBooster;
 import sunsetsatellite.signalindustries.interfaces.ITiered;
+import sunsetsatellite.signalindustries.invs.InventoryItemFilterChip;
+import sunsetsatellite.signalindustries.items.ItemFilterChip;
 import sunsetsatellite.signalindustries.tiles.conduit.TileEntityItemConduit;
 import sunsetsatellite.signalindustries.tiles.machines.TileEntityBooster;
 import sunsetsatellite.signalindustries.util.Tier;
@@ -37,6 +40,8 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
     public float speedMultiplier = 1;
 	public float baseSpeedMultiplier = 1;
     private Tier tier = Tier.PROTOTYPE;
+
+	public InventoryItemFilterChip filter = null;
 
     @Override
     public void tick() {
@@ -59,14 +64,31 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
         }
     }
 
+	public void setFilter(ItemStack chip){
+		filter = new InventoryItemFilterChip(chip.copy());
+	}
+
+	public void removeFilter(){
+		filter = null;
+	}
+
 	@Override
 	public void readAdditionalData(@NotNull CompoundTag compoundTag) {
-
+		if(compoundTag.containsKey("Filter")){
+			ItemStack stack = ItemStack.readItemStackFromNbt(compoundTag.getCompound("Filter"));
+			if(stack != null){
+				filter = new InventoryItemFilterChip(stack);
+			}
+		}
 	}
 
 	@Override
 	public void writeAdditionalData(@NotNull CompoundTag compoundTag) {
-
+		CompoundTag filterTag = new CompoundTag();
+		if(filter != null){
+			filter.container.writeToNBT(filterTag);
+		}
+		compoundTag.put("Filter", filterTag);
 	}
 
 	public void applyModifiers() {
@@ -120,7 +142,10 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
                     if (stack == null) {
                         continue;
                     }
-                    slot = i;
+					if(filter == null || filter.matches(stack)) {
+						slot = i;
+						break;
+					}
                 }
                 if (slot == -1) {
                     return;
@@ -152,19 +177,22 @@ public class TileEntityInserter extends TileEntity implements IBoostable {
 				}
                 ItemStack stack = container.extractStack(maxSplit);
                 if (stack != null) {
-                    boolean success = ((TileEntityItemConduit) pipe).addItem(stack, output.getOpposite());
-                    if (!success) {
-                        Vec3f vec = new Vec3f(tilePos).add(Direction.getDirectionFromSide(worldObj.getBlockData(tilePos)).getVecF()).add(0.5f);
-                        EntityItem entityitem = new EntityItem(worldObj, vec.x, vec.y, vec.z, stack);
-                        worldObj.entityJoinedWorld(entityitem);
-                    }
+					if(filter == null || filter.matches(stack)){
+						boolean success = ((TileEntityItemConduit) pipe).addItem(stack, output.getOpposite());
+						if (!success) {
+							Vec3f vec = new Vec3f(tilePos).add(Direction.getDirectionFromSide(worldObj.getBlockData(tilePos)).getVecF()).add(0.5f);
+							EntityItem entityitem = new EntityItem(worldObj, vec.x, vec.y, vec.z, stack);
+							worldObj.entityJoinedWorld(entityitem);
+						}
+					}
                 }
             }
         } else if (pipe instanceof TileEntityItemConduit && !items.isEmpty()) {
             EntityItem item = items.get(0);
 			if(item == null || item.item == null) return;
-            ItemStack split;
-            int maxSplit = (int) Math.min(64, (4 * speedMultiplier) * (tier.ordinal() + 1));
+			if (filter != null && !filter.matches(item.item)) return;
+			ItemStack split;
+			int maxSplit = (int) Math.min(64, (4 * speedMultiplier) * (tier.ordinal() + 1));
 			if(tier == Tier.REINFORCED){
 				maxSplit = 64;
 			}

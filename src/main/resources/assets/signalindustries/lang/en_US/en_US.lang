@@ -660,7 +660,7 @@ tile.signalindustries.basic.crystalCutter.desc=An upgraded <Crystal Cutter> that
 tile.signalindustries.reinforced.crystalCutter.name=Reinforced Crystal Cutter
 tile.signalindustries.reinforced.crystalCutter.desc=Better, faster, stronger. Cuts most materials with precision and ease.
 tile.signalindustries.awakened.crystalCutter.name=Awakened Precision Laser Cutter Controller
-tile.signalindustries.awakened.crystalCutter.desc=Uses frigging laser beams to slice through almost anything! What more could you want.
+tile.signalindustries.awakened.crystalCutter.desc=Uses laser beams to slice through almost anything! What more could you want.
 
 tile.signalindustries.basic.crystalChamber.name=Basic Crystallizer
 tile.signalindustries.basic.crystalChamber.desc=Uses heat and pressure to combine two crystals into one.
@@ -750,11 +750,11 @@ tile.signalindustries.awakened.warpGate.name=Awakened Quantum Warp Gate Controll
 tile.signalindustries.awakened.warpGate.desc=Permanently links 2 locations together even across dimensions.
 
 tile.signalindustries.reinforced.parallelProcessor.name=Reinforced 2x Parallel Processor
-tile.signalindustries.reinforced.parallelProcessor.desc=Allows a machine to carry out 2 recipes at once!
+tile.signalindustries.reinforced.parallelProcessor.desc=Multiplies the amount of recipes a machine can process at once by 2x!
 tile.signalindustries.awakened.parallelProcessor.name=Awakened 4x Parallel Superprocessor
-tile.signalindustries.awakened.parallelProcessor.desc=Allows a machine to carry out 4 recipes at once!
+tile.signalindustries.awakened.parallelProcessor.desc=Multiplies the amount of recipes a machine can process at once by 4x!
 tile.signalindustries.awakened.parallelProcessor.8x.name=Awakened 8x Parallel Hyperprocessor
-tile.signalindustries.awakened.parallelProcessor.8x.desc=Creates and collapses multiple timelines inside a machine to carry out 8 recipes at once!
+tile.signalindustries.awakened.parallelProcessor.8x.desc=Creates and collapses multiple timelines inside a machine to multiply the amount of recipes it can process at once by 8x!
 
 tile.signalindustries.basic.greenhouse.name=Basic Greenhouse
 tile.signalindustries.basic.greenhouse.desc=The perfect environment for all your crops and plants.

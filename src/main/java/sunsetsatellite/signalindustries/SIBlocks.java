@@ -1254,7 +1254,7 @@ public class SIBlocks extends DataInitializer {
 			"prototype_inserter",
 			"prototypeInserter",
 			2,
-			(block) -> new BlockLogicMachine(block, Materials.STONE, Tier.PROTOTYPE, TileEntityInserter::new, null).setVertical(),
+			(block) -> new BlockLogicInserter(block, Materials.STONE, Tier.PROTOTYPE, TileEntityInserter::new, null).setVertical(),
 			new MachineTextures(Tier.PROTOTYPE)
 				.withDefaultNorthTexture("inserter_input")
 				.withDefaultSouthTexture("inserter_output"),
@@ -1268,7 +1268,7 @@ public class SIBlocks extends DataInitializer {
 			"basic_inserter",
 			"basicInserter",
 			3,
-			(block) -> new BlockLogicMachine(block, Materials.METAL, Tier.BASIC, TileEntityInserter::new, null).setVertical(),
+			(block) -> new BlockLogicInserter(block, Materials.METAL, Tier.BASIC, TileEntityInserter::new, null).setVertical(),
 			new MachineTextures(Tier.BASIC)
 				.withDefaultNorthTexture("basic_inserter_input")
 				.withDefaultSouthTexture("basic_inserter_output"),
@@ -1282,7 +1282,7 @@ public class SIBlocks extends DataInitializer {
 			"reinforced_inserter",
 			"reinforcedInserter",
 			3,
-			(block) -> new BlockLogicMachine(block, Materials.METAL, Tier.REINFORCED, TileEntityInserter::new, null).setVertical(),
+			(block) -> new BlockLogicInserter(block, Materials.METAL, Tier.REINFORCED, TileEntityInserter::new, null).setVertical(),
 			new MachineTextures(Tier.REINFORCED)
 				.withDefaultNorthTexture("reinforced_inserter_input")
 				.withDefaultSouthTexture("reinforced_inserter_output"),
