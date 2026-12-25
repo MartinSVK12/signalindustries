@@ -22,7 +22,7 @@ public class TileEntitySatellite extends TileEntityTiered implements ITiedToOwne
 	public boolean activated = false;
 	public UUID owner;
 	public Map<Vec3i,BlockInstance> connected = new HashMap<>();
-	public static int SATELLITE_RANGE = 16;
+	public static int SATELLITE_RANGE = 64;
 
 	@Override
 	public String getName() {

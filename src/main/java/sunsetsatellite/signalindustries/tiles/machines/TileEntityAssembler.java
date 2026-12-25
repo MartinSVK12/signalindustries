@@ -190,10 +190,10 @@ public class TileEntityAssembler extends TileEntityTieredMachineBase implements 
     public boolean fuel() {
         int burn = SignalIndustries.getEnergyBurnTime(fluidContents[0]);
         if (burn > 0 && canProcess() && recipe != null) {
-            if (fluidContents[0].amount >= 100) {
-                progressMaxTicks = (int) (90 / speedMultiplier);
+            if (fluidContents[0].amount >= 10) {
+                progressMaxTicks = (int) (40 / speedMultiplier);
                 fuelMaxBurnTicks = fuelBurnTicks = burn;
-                fluidContents[0].amount -= 100;
+                fluidContents[0].amount -= 10;
                 if (fluidContents[0].amount == 0) {
                     fluidContents[0] = null;
                 }

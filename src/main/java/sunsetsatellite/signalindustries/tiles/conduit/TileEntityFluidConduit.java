@@ -35,30 +35,34 @@ public class TileEntityFluidConduit extends TileEntityFluidPipe implements ISupp
     public void tick() {
         ITiered tiered = Catalyst.blockLogic(getBlock(), ITiered.class);
         if (tiered != null) {
-            flowRate = 50 * (tiered.getTier().ordinal() + 1);
-			fluidCapacity = flowRate;
 			switch (tiered.getTier()) {
 				case PROTOTYPE -> {
 					travelDelay = 10;
 					outputCooldown = 20;
+					flowRate = 50;
 				}
 				case BASIC -> {
 					travelDelay = 8;
 					outputCooldown = 15;
+					flowRate = 250;
 				}
 				case REINFORCED -> {
 					travelDelay = 6;
 					outputCooldown = 10;
+					flowRate = 1250;
 				}
 				case AWAKENED -> {
 					travelDelay = 4;
 					outputCooldown = 5;
+					flowRate = 6250;
 				}
 				case INFINITE -> {
 					travelDelay = 1;
 					outputCooldown = 1;
+					flowRate = Integer.MAX_VALUE;
 				}
 			}
+			fluidCapacity = flowRate;
         }
         super.tick();
     }
