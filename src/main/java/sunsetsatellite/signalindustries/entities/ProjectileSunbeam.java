@@ -24,4 +24,10 @@ public class ProjectileSunbeam extends Projectile {
         this.defaultProjectileSpeed = 1.5F;
         this.damage = 5;
     }
+
+	@Override
+	public void tick() {
+		super.tick();
+		if(tickCount >= 2000) remove();
+	}
 }
